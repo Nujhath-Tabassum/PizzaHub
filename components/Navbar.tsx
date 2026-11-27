@@ -13,6 +13,7 @@ import {
   UserRound,
   LogOut,
   ChevronDown,
+  LoaderCircle,
 } from "lucide-react";
 
 import {
@@ -48,7 +49,9 @@ export default function Navbar() {
   const router = useRouter();
 
   const { data: session, isPending } = authClient.useSession();
+
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [loggingOut, setLoggingOut] = useState(false);
 
   const role = session?.user.role;
 
@@ -60,15 +63,37 @@ export default function Navbar() {
         : "/customer/dashboard";
 
   const handleLogout = async () => {
-    await authClient.signOut();
-    setMobileOpen(false);
-    router.push("/");
-    router.refresh();
+    if (loggingOut) return;
+
+    try {
+      setLoggingOut(true);
+
+      const result = await authClient.signOut();
+
+      if (result.error) {
+        throw new Error(result.error.message || "Logout failed.");
+      }
+
+      setMobileOpen(false);
+
+      router.replace("/");
+      router.refresh();
+    } catch (error) {
+      console.error("Logout Error:", error);
+
+      alert(
+        error instanceof Error
+          ? error.message
+          : "Unable to sign out. Please try again."
+      );
+    } finally {
+      setLoggingOut(false);
+    }
   };
 
   return (
-    <header className="sticky top-0 z-50 border-b border-[#eadfd4] bg-[#fffaf3]/95 backdrop-blur-xl">
-      <nav className="mx-auto flex h-[76px] max-w-7xl items-center justify-between px-5 lg:px-8">
+    <header className="sticky top-0 z-50 border-b border-[#eadfd4] bg-[#fffaf3]/95 py-2 backdrop-blur-xl">
+      <nav className="mx-auto flex min-h-[68px] max-w-7xl items-center justify-between px-5 lg:px-8">
 
         {/* Logo */}
         <Link href="/" className="shrink-0">
@@ -168,10 +193,15 @@ export default function Navbar() {
 
                   <DropdownMenuItem
                     onClick={handleLogout}
+                    disabled={loggingOut}
                     className="cursor-pointer rounded-lg py-2.5 text-red-600 focus:text-red-600"
                   >
-                    <LogOut className="mr-2 h-4 w-4" />
-                    Sign Out
+                    {loggingOut ? (
+                      <LoaderCircle className="mr-2 h-4 w-4 animate-spin" />
+                    ) : (
+                      <LogOut className="mr-2 h-4 w-4" />
+                    )}
+                    {loggingOut ? "Signing out..." : "Sign Out"}
                   </DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
@@ -267,10 +297,15 @@ export default function Navbar() {
 
                     <button
                       onClick={handleLogout}
-                      className="flex items-center gap-3 rounded-xl px-4 py-3 text-left text-sm font-medium text-red-600 hover:bg-red-50"
+                      disabled={loggingOut}
+                      className="flex items-center gap-3 rounded-xl px-4 py-3 text-left text-sm font-medium text-red-600 hover:bg-red-50 disabled:opacity-50"
                     >
-                      <LogOut size={18} />
-                      Sign Out
+                      {loggingOut ? (
+                        <LoaderCircle size={18} className="animate-spin" />
+                      ) : (
+                        <LogOut size={18} />
+                      )}
+                      {loggingOut ? "Signing out..." : "Sign Out"}
                     </button>
                   </>
                 ) : (
