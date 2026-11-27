@@ -1,0 +1,302 @@
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
+import { useState } from "react";
+
+import { authClient } from "@/lib/auth-client";
+
+import {
+  Menu,
+  LayoutDashboard,
+  UserRound,
+  LogOut,
+  ChevronDown,
+} from "lucide-react";
+
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+
+import {
+  Sheet,
+  SheetContent,
+  SheetTrigger,
+} from "@/components/ui/sheet";
+
+import {
+  Avatar,
+  AvatarFallback,
+  AvatarImage,
+} from "@/components/ui/avatar";
+
+const navLinks = [
+  { name: "Home", href: "/" },
+  { name: "Browse Menu", href: "/menu" },
+  { name: "About", href: "/about" },
+  { name: "Contact", href: "/contact" },
+];
+
+export default function Navbar() {
+  const pathname = usePathname();
+  const router = useRouter();
+
+  const { data: session, isPending } = authClient.useSession();
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  const role = session?.user.role;
+
+  const dashboardLink =
+    role === "admin"
+      ? "/admin/dashboard"
+      : role === "vendor"
+        ? "/vendor/dashboard"
+        : "/customer/dashboard";
+
+  const handleLogout = async () => {
+    await authClient.signOut();
+    setMobileOpen(false);
+    router.push("/");
+    router.refresh();
+  };
+
+  return (
+    <header className="sticky top-0 z-50 border-b border-[#eadfd4] bg-[#fffaf3]/95 backdrop-blur-xl">
+      <nav className="mx-auto flex h-[76px] max-w-7xl items-center justify-between px-5 lg:px-8">
+
+        {/* Logo */}
+        <Link href="/" className="shrink-0">
+          <Image
+            src="/images/logo/pizzahub-logo.png"
+            alt="PizzaHub"
+            width={190}
+            height={70}
+            priority
+            className="h-auto w-[135px] sm:w-[150px]"
+          />
+        </Link>
+
+        {/* Desktop Navigation */}
+        <div className="hidden items-center gap-1 lg:flex">
+          {navLinks.map((link) => {
+            const active =
+              link.href === "/"
+                ? pathname === "/"
+                : pathname.startsWith(link.href);
+
+            return (
+              <Link
+                key={link.name}
+                href={link.href}
+                className={`rounded-full px-5 py-2.5 text-[14px] font-semibold transition-all ${
+                  active
+                    ? "bg-[#f9e8df] text-[#a51d26]"
+                    : "text-[#574943] hover:bg-[#f7eee5] hover:text-[#a51d26]"
+                }`}
+              >
+                {link.name}
+              </Link>
+            );
+          })}
+        </div>
+
+        {/* Desktop Account */}
+        <div className="hidden items-center gap-5 lg:flex">
+          {!isPending &&
+            (session ? (
+              <DropdownMenu>
+                <DropdownMenuTrigger
+                  render={
+                    <button
+                      type="button"
+                      className="flex items-center gap-3 rounded-full border border-[#eadfd4] bg-white px-3 py-2 transition hover:border-[#c68b75] hover:shadow-sm"
+                    />
+                  }
+                >
+                  <Avatar className="h-9 w-9 border border-[#f0dfd5]">
+                    <AvatarImage src={session.user.image || ""} />
+                    <AvatarFallback className="bg-[#f9e8df] text-sm font-semibold text-[#a51d26]">
+                      {session.user.name?.charAt(0).toUpperCase()}
+                    </AvatarFallback>
+                  </Avatar>
+
+                  <span className="max-w-[110px] truncate text-sm font-semibold text-[#40332e]">
+                    {session.user.name}
+                  </span>
+
+                  <ChevronDown className="h-4 w-4 text-[#806c63]" />
+                </DropdownMenuTrigger>
+
+                <DropdownMenuContent
+                  align="end"
+                  className="w-56 border-[#eadfd4] bg-[#fffaf3] p-2"
+                >
+                  <DropdownMenuLabel className="px-3 py-2">
+                    <p className="font-semibold text-[#40332e]">
+                      {session.user.name}
+                    </p>
+                    <p className="truncate text-xs font-normal text-[#88766d]">
+                      {session.user.email}
+                    </p>
+                  </DropdownMenuLabel>
+
+                  <DropdownMenuSeparator />
+
+                  <DropdownMenuItem
+                    render={<Link href={dashboardLink} />}
+                    className="cursor-pointer rounded-lg py-2.5"
+                  >
+                    <LayoutDashboard className="mr-2 h-4 w-4" />
+                    Dashboard
+                  </DropdownMenuItem>
+
+                  <DropdownMenuItem
+                    render={<Link href="/profile-settings" />}
+                    className="cursor-pointer rounded-lg py-2.5"
+                  >
+                    <UserRound className="mr-2 h-4 w-4" />
+                    Profile Settings
+                  </DropdownMenuItem>
+
+                  <DropdownMenuSeparator />
+
+                  <DropdownMenuItem
+                    onClick={handleLogout}
+                    className="cursor-pointer rounded-lg py-2.5 text-red-600 focus:text-red-600"
+                  >
+                    <LogOut className="mr-2 h-4 w-4" />
+                    Sign Out
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
+            ) : (
+              <>
+                <Link
+                  href="/login"
+                  className="text-sm font-semibold text-[#574943] transition hover:text-[#a51d26]"
+                >
+                  Sign In
+                </Link>
+
+                <Link
+                  href="/signup"
+                  className="rounded-full bg-[#a51d26] px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#851820] hover:shadow-md"
+                >
+                  Get Started
+                </Link>
+              </>
+            ))}
+        </div>
+
+        {/* Mobile Navigation */}
+        <div className="lg:hidden">
+          <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
+            <SheetTrigger
+              render={
+                <button
+                  type="button"
+                  aria-label="Open navigation menu"
+                  className="rounded-xl border border-[#eadfd4] bg-white p-2.5 text-[#a51d26] transition hover:bg-[#f9e8df]"
+                />
+              }
+            >
+              <Menu size={22} />
+            </SheetTrigger>
+
+            <SheetContent className="w-[300px] border-[#eadfd4] bg-[#fffaf3]">
+              <div className="mb-8 mt-6">
+                <Image
+                  src="/images/logo/pizzahub-logo.png"
+                  alt="PizzaHub"
+                  width={180}
+                  height={65}
+                  className="h-auto w-36"
+                />
+              </div>
+
+              <div className="flex flex-col gap-2">
+                {navLinks.map((link) => {
+                  const active =
+                    link.href === "/"
+                      ? pathname === "/"
+                      : pathname.startsWith(link.href);
+
+                  return (
+                    <Link
+                      key={link.name}
+                      href={link.href}
+                      onClick={() => setMobileOpen(false)}
+                      className={`rounded-xl px-4 py-3 text-sm font-semibold ${
+                        active
+                          ? "bg-[#f9e8df] text-[#a51d26]"
+                          : "text-[#574943] hover:bg-[#f7eee5]"
+                      }`}
+                    >
+                      {link.name}
+                    </Link>
+                  );
+                })}
+
+                <div className="my-3 border-t border-[#eadfd4]" />
+
+                {session ? (
+                  <>
+                    <Link
+                      href={dashboardLink}
+                      onClick={() => setMobileOpen(false)}
+                      className="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-[#574943] hover:bg-[#f7eee5]"
+                    >
+                      <LayoutDashboard size={18} />
+                      Dashboard
+                    </Link>
+
+                    <Link
+                      href="/profile-settings"
+                      onClick={() => setMobileOpen(false)}
+                      className="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-[#574943] hover:bg-[#f7eee5]"
+                    >
+                      <UserRound size={18} />
+                      Profile Settings
+                    </Link>
+
+                    <button
+                      onClick={handleLogout}
+                      className="flex items-center gap-3 rounded-xl px-4 py-3 text-left text-sm font-medium text-red-600 hover:bg-red-50"
+                    >
+                      <LogOut size={18} />
+                      Sign Out
+                    </button>
+                  </>
+                ) : (
+                  <>
+                    <Link
+                      href="/login"
+                      onClick={() => setMobileOpen(false)}
+                      className="rounded-xl px-4 py-3 text-sm font-semibold text-[#574943]"
+                    >
+                      Sign In
+                    </Link>
+
+                    <Link
+                      href="/signup"
+                      onClick={() => setMobileOpen(false)}
+                      className="rounded-xl bg-[#a51d26] px-4 py-3 text-center text-sm font-semibold text-white"
+                    >
+                      Get Started
+                    </Link>
+                  </>
+                )}
+              </div>
+            </SheetContent>
+          </Sheet>
+        </div>
+      </nav>
+    </header>
+  );
+}

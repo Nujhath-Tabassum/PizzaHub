@@ -1,0 +1,212 @@
+"use client";
+
+import { useEffect } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { authClient } from "@/lib/auth-client";
+
+import {
+  ShoppingBag,
+  Clock3,
+  CheckCircle2,
+  ArrowRight,
+  Pizza,
+  Plus,
+  PackageOpen,
+} from "lucide-react";
+
+const stats = [
+  {
+    title: "Total Orders",
+    value: "--",
+    description: "All your orders",
+    icon: ShoppingBag,
+    color: "bg-orange-50 text-orange-600",
+  },
+  {
+    title: "Pending Orders",
+    value: "--",
+    description: "Waiting for confirmation",
+    icon: Clock3,
+    color: "bg-amber-50 text-amber-600",
+  },
+  {
+    title: "Completed Orders",
+    value: "--",
+    description: "Successfully delivered",
+    icon: CheckCircle2,
+    color: "bg-green-50 text-green-600",
+  },
+];
+
+export default function CustomerDashboard() {
+  const router = useRouter();
+
+  const { data: session, isPending } = authClient.useSession();
+
+  useEffect(() => {
+    if (isPending) return;
+
+    if (!session) {
+      router.replace("/login");
+      return;
+    }
+
+    if (session.user.role !== "customer") {
+      router.replace("/dashboard");
+    }
+  }, [session, isPending, router]);
+
+  if (isPending || !session || session.user.role !== "customer") {
+    return (
+      <div className="flex min-h-[70vh] items-center justify-center bg-[#fffaf5]">
+        <div className="text-center">
+          <div className="mx-auto h-10 w-10 animate-spin rounded-full border-4 border-[#f2d8cd] border-t-[#a51d26]" />
+          <p className="mt-4 text-sm font-medium text-[#806d64]">
+            Loading your dashboard...
+          </p>
+        </div>
+      </div>
+    );
+  }
+
+  const firstName = session.user.name?.split(" ")[0] || "Customer";
+
+  return (
+    <main className="min-h-screen bg-[#fffaf5]">
+      <div className="mx-auto max-w-7xl px-5 py-10 sm:px-8 lg:py-12">
+
+        {/* Welcome Section */}
+        <section className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#781b22] via-[#a51d26] to-[#c33b32] p-7 text-white shadow-lg sm:p-10">
+
+          <div className="relative z-10 max-w-2xl">
+            <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-semibold tracking-wide text-white/90">
+              <Pizza size={15} />
+              CUSTOMER DASHBOARD
+            </span>
+
+            <h1 className="mt-6 text-3xl font-bold tracking-tight sm:text-4xl">
+              Welcome back, {firstName}!
+            </h1>
+
+            <p className="mt-3 max-w-lg text-sm leading-7 text-white/80 sm:text-base">
+              Your next favorite pizza is just a few clicks away.
+              Explore our menu and discover something delicious.
+            </p>
+
+            <Link
+              href="/menu"
+              className="mt-7 inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-bold text-[#a51d26] shadow-md transition hover:-translate-y-0.5 hover:bg-[#fff3e9]"
+            >
+              Explore Menu
+              <ArrowRight size={17} />
+            </Link>
+          </div>
+
+          <div className="pointer-events-none absolute -right-12 -top-20 h-72 w-72 rounded-full border-[35px] border-white/5" />
+          <div className="pointer-events-none absolute -bottom-28 right-24 h-64 w-64 rounded-full border-[35px] border-white/5" />
+
+          <Pizza
+            size={190}
+            strokeWidth={0.8}
+            className="pointer-events-none absolute -bottom-8 right-8 hidden rotate-12 text-white/10 lg:block"
+          />
+        </section>
+
+        {/* Statistics */}
+        <section className="mt-10">
+          <div className="mb-5">
+            <h2 className="text-xl font-bold text-[#392b27]">
+              Your Order Overview
+            </h2>
+            <p className="mt-1 text-sm text-[#89776e]">
+              Keep track of your ordering activity.
+            </p>
+          </div>
+
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {stats.map((stat) => {
+              const Icon = stat.icon;
+
+              return (
+                <div
+                  key={stat.title}
+                  className="rounded-2xl border border-[#f0e5dc] bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-md"
+                >
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <p className="text-sm font-medium text-[#89776e]">
+                        {stat.title}
+                      </p>
+
+                      <h3 className="mt-3 text-3xl font-bold text-[#392b27]">
+                        {stat.value}
+                      </h3>
+
+                      <p className="mt-2 text-xs text-[#a18f86]">
+                        {stat.description}
+                      </p>
+                    </div>
+
+                    <div
+                      className={`flex h-12 w-12 items-center justify-center rounded-2xl ${stat.color}`}
+                    >
+                      <Icon size={23} />
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* Recent Orders */}
+        <section className="mt-10">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <h2 className="text-xl font-bold text-[#392b27]">
+                Recent Orders
+              </h2>
+              <p className="mt-1 text-sm text-[#89776e]">
+                Your latest pizza orders in one place.
+              </p>
+            </div>
+
+            <Link
+              href="/customer/orders"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-[#a51d26] transition hover:text-[#781b22]"
+            >
+              View All Orders
+              <ArrowRight size={16} />
+            </Link>
+          </div>
+
+          <div className="mt-5 flex flex-col items-center justify-center rounded-3xl border border-dashed border-[#e8d6c9] bg-white px-6 py-14 text-center shadow-sm">
+
+            <div className="flex h-20 w-20 items-center justify-center rounded-full bg-[#fff0e7]">
+              <PackageOpen size={35} className="text-[#b83a32]" />
+            </div>
+
+            <h3 className="mt-6 text-lg font-bold text-[#392b27]">
+              Your order history starts here!
+            </h3>
+
+            <p className="mt-2 max-w-md text-sm leading-6 text-[#89776e]">
+              You haven&apos;t placed any orders yet. Browse our delicious
+              pizza collection and find your new favorite.
+            </p>
+
+            <Link
+              href="/menu"
+              className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#a51d26] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#851820]"
+            >
+              <Plus size={17} />
+              Order Your First Pizza
+            </Link>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  );
+}
