@@ -56,6 +56,10 @@ export default function Navbar() {
 
   const role = session?.user.role;
 
+  if (pathname.startsWith("/admin")) {
+    return null;
+  }
+
   const dashboardLink =
     role === "admin"
       ? "/admin/dashboard"
@@ -82,7 +86,6 @@ export default function Navbar() {
     } catch (error) {
       console.error("Logout Error:", error);
 
-      // Replace browser alert with console logging.
       console.error(
         error instanceof Error
           ? error.message
@@ -96,8 +99,6 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-50 border-b border-[#eadfd4] bg-[#fffaf3]/95 py-3 backdrop-blur-xl">
       <nav className="mx-auto flex min-h-[68px] max-w-7xl items-center justify-between px-5 lg:px-8">
-
-        {/* Logo */}
         <Link href="/" className="shrink-0">
           <Image
             src="/images/logo/pizzahub-logo.png"
@@ -109,7 +110,6 @@ export default function Navbar() {
           />
         </Link>
 
-        {/* Desktop Navigation */}
         <div className="hidden items-center gap-1 lg:flex">
           {navLinks.map((link) => {
             const active =
@@ -133,7 +133,6 @@ export default function Navbar() {
           })}
         </div>
 
-        {/* Desktop Account */}
         <div className="hidden items-center gap-5 lg:flex">
           {!isPending &&
             (session ? (
@@ -183,7 +182,6 @@ export default function Navbar() {
                     Dashboard
                   </DropdownMenuItem>
 
-                  {/* Customer My Orders */}
                   {role === "customer" && (
                     <DropdownMenuItem
                       render={<Link href="/customer/orders" />}
@@ -237,7 +235,6 @@ export default function Navbar() {
             ))}
         </div>
 
-        {/* Mobile Navigation */}
         <div className="lg:hidden">
           <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
             <SheetTrigger
@@ -299,7 +296,6 @@ export default function Navbar() {
                       Dashboard
                     </Link>
 
-                    {/* Customer My Orders */}
                     {role === "customer" && (
                       <Link
                         href="/customer/orders"
