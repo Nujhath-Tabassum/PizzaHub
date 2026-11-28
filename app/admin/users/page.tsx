@@ -10,7 +10,10 @@ import {
   Store,
   ShieldCheck,
   RefreshCw,
+  Ban,
+  CheckCircle,
 } from "lucide-react";
+import { toast } from "react-toastify";
 
 interface User {
   _id: string;
@@ -29,6 +32,7 @@ export default function AdminUsersPage() {
   const [error, setError] = useState("");
   const [search, setSearch] = useState("");
   const [roleFilter, setRoleFilter] = useState("all");
+  const [updatingUser, setUpdatingUser] = useState<string | null>(null);
 
   const fetchUsers = async () => {
     try {
@@ -56,6 +60,54 @@ export default function AdminUsersPage() {
     fetchUsers();
   }, []);
 
+  const handleBlockToggle = async (user: User) => {
+    const nextBlockedStatus = !user.isBlocked;
+
+    const confirmed = window.confirm(
+      `Are you sure you want to ${
+        nextBlockedStatus ? "block" : "unblock"
+      } ${user.name || user.email}?`
+    );
+
+    if (!confirmed) return;
+
+    try {
+      setUpdatingUser(user._id);
+
+      const response = await apiRequest(
+        `/api/admin/users/${user._id}/block`,
+        {
+          method: "PATCH",
+          body: JSON.stringify({
+            isBlocked: nextBlockedStatus,
+          }),
+        }
+      );
+
+      const data = await response.json();
+
+      if (!response.ok || !data.success) {
+        throw new Error(data.message || "Failed to update user.");
+      }
+
+      setUsers((currentUsers) =>
+        currentUsers.map((item) =>
+          item._id === user._id
+            ? { ...item, isBlocked: nextBlockedStatus }
+            : item
+        )
+      );
+
+      toast.success(data.message);
+    } catch (err) {
+      toast.error(
+        err instanceof Error ? err.message : "Something went wrong."
+      );
+    } finally {
+      setUpdatingUser(null);
+    }
+  };
+
   const filteredUsers = useMemo(() => {
     return users.filter((user) => {
       const matchesSearch =
@@ -79,6 +131,10 @@ export default function AdminUsersPage() {
 
   const adminCount = users.filter(
     (user) => user.role === "admin"
+  ).length;
+
+  const blockedCount = users.filter(
+    (user) => user.isBlocked
   ).length;
 
   const getInitials = (name?: string) => {
@@ -172,11 +228,11 @@ export default function AdminUsersPage() {
           <div className="rounded-2xl border border-orange-100 bg-white p-5 shadow-sm">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-gray-500">Admins</p>
-                <h2 className="mt-2 text-3xl font-bold">{adminCount}</h2>
+                <p className="text-sm text-gray-500">Blocked Users</p>
+                <h2 className="mt-2 text-3xl font-bold">{blockedCount}</h2>
               </div>
               <div className="rounded-xl bg-purple-50 p-3 text-purple-600">
-                <ShieldCheck size={23} />
+                <Ban size={23} />
               </div>
             </div>
           </div>
@@ -262,7 +318,7 @@ export default function AdminUsersPage() {
             </div>
           ) : (
             <div className="overflow-x-auto">
-              <table className="w-full min-w-[750px] text-left">
+              <table className="w-full min-w-[900px] text-left">
                 <thead>
                   <tr className="border-b border-gray-100 text-xs uppercase tracking-wide text-gray-500">
                     <th className="px-4 py-4 font-semibold">User</th>
@@ -274,6 +330,7 @@ export default function AdminUsersPage() {
                       Joined Date
                     </th>
                     <th className="px-4 py-4 font-semibold">Status</th>
+                    <th className="px-4 py-4 font-semibold">Action</th>
                   </tr>
                 </thead>
 
@@ -336,6 +393,38 @@ export default function AdminUsersPage() {
                         >
                           {user.isBlocked ? "Blocked" : "Active"}
                         </span>
+                      </td>
+
+                      <td className="px-4 py-4">
+                        {user.role !== "admin" ? (
+                          <button
+                            onClick={() => handleBlockToggle(user)}
+                            disabled={updatingUser === user._id}
+                            className={`flex items-center gap-2 rounded-lg px-3 py-2 text-xs font-semibold transition disabled:cursor-not-allowed disabled:opacity-50 ${
+                              user.isBlocked
+                                ? "bg-green-50 text-green-700 hover:bg-green-100"
+                                : "bg-red-50 text-red-700 hover:bg-red-100"
+                            }`}
+                          >
+                            {updatingUser === user._id ? (
+                              <LoaderCircle size={14} className="animate-spin" />
+                            ) : user.isBlocked ? (
+                              <CheckCircle size={14} />
+                            ) : (
+                              <Ban size={14} />
+                            )}
+
+                            {updatingUser === user._id
+                              ? "Updating..."
+                              : user.isBlocked
+                                ? "Unblock"
+                                : "Block"}
+                          </button>
+                        ) : (
+                          <span className="text-xs text-gray-400">
+                            Protected
+                          </span>
+                        )}
                       </td>
                     </tr>
                   ))}
