@@ -26,8 +26,8 @@ export default function SignupPage() {
       const email = (formData.get("email") as string).trim();
       const password = formData.get("password") as string;
       const businessName = (
-        formData.get("businessName") as string
-      )?.trim();
+  (formData.get("businessName") as string) || ""
+).trim();
 
       if (
         password.length < 6 ||
@@ -45,13 +45,13 @@ export default function SignupPage() {
         return;
       }
 
-      const { error } = await authClient.signUp.email({
-        name,
-        email,
-        password,
-        role,
-        ...(role === "vendor" ? { businessName } : {}),
-      });
+const { error } = await authClient.signUp.email({
+  name,
+  email,
+  password,
+  role,
+  ...(role === "vendor" ? { businessName } : {}),
+});
 
       if (error) {
         setError(error.message || "Registration failed.");

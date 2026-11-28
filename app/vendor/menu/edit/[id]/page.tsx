@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
 import {
@@ -8,7 +8,6 @@ import {
   ImagePlus,
   LoaderCircle,
   Pizza,
-  Plus,
   Trash2,
 } from "lucide-react";
 import { authClient } from "@/lib/auth-client";
@@ -22,6 +21,10 @@ const categories = [
   "Sides & Appetizers",
   "Drinks & Desserts",
 ];
+
+const MAX_IMAGES = 5;
+const MAX_FILE_SIZE = 15 * 1024 * 1024;
+const ALLOWED_TYPES = ["image/jpeg", "image/png", "image/webp"];
 
 interface MenuItem {
   _id: string;
@@ -48,11 +51,22 @@ export default function EditMenuItemPage() {
     location: "",
   });
 
-  const [images, setImages] = useState<string[]>([""]);
+  const [existingImages, setExistingImages] = useState<string[]>([]);
+  const [newImages, setNewImages] = useState<File[]>([]);
+  const [previews, setPreviews] = useState<string[]>([]);
+
+  const previewUrls = useRef<string[]>([]);
+
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
+
+  useEffect(() => {
+    return () => {
+      previewUrls.current.forEach((url) => URL.revokeObjectURL(url));
+    };
+  }, []);
 
   useEffect(() => {
     if (!isPending && !session) {
@@ -72,7 +86,6 @@ export default function EditMenuItemPage() {
         setLoading(true);
         setError("");
 
-        // Fetch the vendor's own menu items.
         const response = await apiRequest("/api/menu/vendor");
         const result = await response.json();
 
@@ -96,14 +109,10 @@ export default function EditMenuItemPage() {
           location: item.location,
         });
 
-        setImages(
-          item.images?.length > 0 ? item.images : [""]
-        );
+        setExistingImages(item.images || []);
       } catch (error) {
         setError(
-          error instanceof Error
-            ? error.message
-            : "Something went wrong."
+          error instanceof Error ? error.message : "Something went wrong."
         );
       } finally {
         setLoading(false);
@@ -124,24 +133,64 @@ export default function EditMenuItemPage() {
     });
   };
 
-  const handleImageChange = (index: number, value: string) => {
-    setImages((current) =>
-      current.map((image, i) => (i === index ? value : image))
-    );
-  };
+  const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const selectedFiles = Array.from(e.target.files || []);
+    const currentCount = existingImages.length + newImages.length;
 
-  const addImageField = () => {
-    if (images.length >= 5) {
-      setError("You can add a maximum of 5 images.");
+    if (currentCount + selectedFiles.length > MAX_IMAGES) {
+      setError(`You can upload a maximum of ${MAX_IMAGES} images.`);
+      e.target.value = "";
       return;
     }
 
-    setImages((current) => [...current, ""]);
-    setError("");
+    const validFiles: File[] = [];
+
+    for (const file of selectedFiles) {
+      if (!ALLOWED_TYPES.includes(file.type)) {
+        setError("Only JPG, PNG, and WEBP images are allowed.");
+        continue;
+      }
+
+      if (file.size > MAX_FILE_SIZE) {
+        setError("Each image must be smaller than 15 MB.");
+        continue;
+      }
+
+      validFiles.push(file);
+    }
+
+    if (validFiles.length > 0) {
+      const newPreviews = validFiles.map((file) => {
+        const url = URL.createObjectURL(file);
+        previewUrls.current.push(url);
+        return url;
+      });
+
+      setNewImages((current) => [...current, ...validFiles]);
+      setPreviews((current) => [...current, ...newPreviews]);
+      setError("");
+    }
+
+    e.target.value = "";
   };
 
-  const removeImageField = (index: number) => {
-    setImages((current) => current.filter((_, i) => i !== index));
+  const removeExistingImage = (index: number) => {
+    setExistingImages((current) =>
+      current.filter((_, i) => i !== index)
+    );
+  };
+
+  const removeNewImage = (index: number) => {
+    const preview = previews[index];
+
+    URL.revokeObjectURL(preview);
+
+    previewUrls.current = previewUrls.current.filter(
+      (url) => url !== preview
+    );
+
+    setNewImages((current) => current.filter((_, i) => i !== index));
+    setPreviews((current) => current.filter((_, i) => i !== index));
   };
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -150,48 +199,66 @@ export default function EditMenuItemPage() {
     setError("");
     setSuccess("");
 
-    const imageUrls = images
-      .map((image) => image.trim())
-      .filter(Boolean);
-
-    if (imageUrls.length === 0) {
-      setError("Please provide at least one image URL.");
+    if (!formData.itemName.trim() || !formData.description.trim() ||
+        !formData.location.trim() || !formData.category) {
+      setError("Please complete all required fields.");
       return;
     }
 
-    if (imageUrls.length > 5) {
-      setError("You can add a maximum of 5 images.");
-      return;
-    }
-
-    const validUrls = imageUrls.every((image) => {
-      try {
-        const url = new URL(image);
-        return url.protocol === "http:" || url.protocol === "https:";
-      } catch {
-        return false;
-      }
-    });
-
-    if (!validUrls) {
-      setError("Please enter valid image URLs.");
-      return;
-    }
-
-    if (Number(formData.price) <= 0) {
+    if (Number(formData.price) <= 0 || !Number.isFinite(Number(formData.price))) {
       setError("Please enter a valid price.");
+      return;
+    }
+
+    if (existingImages.length + newImages.length === 0) {
+      setError("Please keep or upload at least one image.");
+      return;
+    }
+
+    if (existingImages.length + newImages.length > MAX_IMAGES) {
+      setError("You can have a maximum of 5 images.");
       return;
     }
 
     try {
       setSaving(true);
 
+      let uploadedImages: string[] = [];
+
+      if (newImages.length > 0) {
+        const uploadData = new FormData();
+
+        newImages.forEach((image) => {
+          uploadData.append("images", image);
+        });
+
+        const uploadResponse = await apiRequest("/api/menu/upload", {
+          method: "POST",
+          body: uploadData,
+        });
+
+        const uploadResult = await uploadResponse.json();
+
+        if (!uploadResponse.ok) {
+          throw new Error(
+            uploadResult.message || "Failed to upload images."
+          );
+        }
+
+        uploadedImages = uploadResult.images;
+      }
+
+      const finalImages = [...existingImages, ...uploadedImages];
+
       const response = await apiRequest(`/api/menu/vendor/${itemId}`, {
         method: "PATCH",
         body: JSON.stringify({
           ...formData,
+          itemName: formData.itemName.trim(),
+          description: formData.description.trim(),
+          location: formData.location.trim(),
           price: Number(formData.price),
-          images: imageUrls,
+          images: finalImages,
         }),
       });
 
@@ -210,9 +277,7 @@ export default function EditMenuItemPage() {
       }, 1500);
     } catch (error) {
       setError(
-        error instanceof Error
-          ? error.message
-          : "Something went wrong."
+        error instanceof Error ? error.message : "Something went wrong."
       );
     } finally {
       setSaving(false);
@@ -271,7 +336,6 @@ export default function EditMenuItemPage() {
             <h2 className="text-lg font-bold text-[#351c1c]">
               Basic Information
             </h2>
-
             <p className="mt-1 text-sm text-[#947d73]">
               Update the main details of your menu item.
             </p>
@@ -281,7 +345,6 @@ export default function EditMenuItemPage() {
             <label className="mb-2 block text-sm font-semibold text-[#654b43]">
               Item Name *
             </label>
-
             <input
               name="itemName"
               value={formData.itemName}
@@ -298,7 +361,6 @@ export default function EditMenuItemPage() {
               <label className="mb-2 block text-sm font-semibold text-[#654b43]">
                 Category *
               </label>
-
               <select
                 name="category"
                 value={formData.category}
@@ -307,7 +369,6 @@ export default function EditMenuItemPage() {
                 className="w-full rounded-xl border border-[#eadbd2] bg-white px-4 py-3 text-sm outline-none focus:border-[#c62828]"
               >
                 <option value="">Select a category</option>
-
                 {categories.map((category) => (
                   <option key={category} value={category}>
                     {category}
@@ -320,7 +381,6 @@ export default function EditMenuItemPage() {
               <label className="mb-2 block text-sm font-semibold text-[#654b43]">
                 Price (৳) *
               </label>
-
               <input
                 type="number"
                 name="price"
@@ -339,7 +399,6 @@ export default function EditMenuItemPage() {
             <label className="mb-2 block text-sm font-semibold text-[#654b43]">
               Description *
             </label>
-
             <textarea
               name="description"
               value={formData.description}
@@ -350,7 +409,6 @@ export default function EditMenuItemPage() {
               required
               className="w-full resize-none rounded-xl border border-[#eadbd2] px-4 py-3 text-sm outline-none focus:border-[#c62828]"
             />
-
             <p className="mt-1 text-right text-xs text-[#947d73]">
               {formData.description.length}/1000
             </p>
@@ -360,7 +418,6 @@ export default function EditMenuItemPage() {
             <label className="mb-2 block text-sm font-semibold text-[#654b43]">
               Restaurant Location *
             </label>
-
             <input
               name="location"
               value={formData.location}
@@ -375,75 +432,84 @@ export default function EditMenuItemPage() {
             <h2 className="text-lg font-bold text-[#351c1c]">
               Menu Item Images
             </h2>
-
             <p className="mt-1 text-sm text-[#947d73]">
-              Update your image URLs. You can add up to 5 images.
+              Keep existing images or upload new JPG, PNG, or WEBP images.
+              Maximum 5 images, 15 MB each.
             </p>
 
-            <div className="mt-5 space-y-4">
-              {images.map((image, index) => (
-                <div key={index} className="space-y-2">
-                  <div className="flex items-center gap-2">
-                    <input
-                      type="url"
-                      value={image}
-                      onChange={(e) =>
-                        handleImageChange(index, e.target.value)
-                      }
-                      placeholder="https://example.com/pizza-image.jpg"
-                      className="w-full rounded-xl border border-[#eadbd2] px-4 py-3 text-sm outline-none focus:border-[#c62828]"
-                    />
-
-                    {images.length > 1 && (
-                      <button
-                        type="button"
-                        onClick={() => removeImageField(index)}
-                        className="rounded-lg p-3 text-red-600 transition hover:bg-red-50"
-                        aria-label="Remove image URL"
-                      >
-                        <Trash2 size={18} />
-                      </button>
-                    )}
-                  </div>
-
-                  {image.trim() && (
-                    <div className="overflow-hidden rounded-xl border border-[#eadbd2]">
-                      <img
-                        src={image.trim()}
-                        alt={`Menu item preview ${index + 1}`}
-                        className="h-40 w-full object-cover"
-                        onError={(e) => {
-                          e.currentTarget.style.display = "none";
-                        }}
-                        onLoad={(e) => {
-                          e.currentTarget.style.display = "block";
-                        }}
-                      />
-
-                      {index === 0 && (
-                        <p className="bg-[#fff5ef] px-3 py-2 text-xs font-semibold text-[#c62828]">
-                          Main Image
-                        </p>
-                      )}
-                    </div>
+            <div className="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-3">
+              {existingImages.map((image, index) => (
+                <div
+                  key={`existing-${index}`}
+                  className="relative overflow-hidden rounded-xl border border-[#eadbd2]"
+                >
+                  <img
+                    src={image}
+                    alt={`Existing menu image ${index + 1}`}
+                    className="h-36 w-full object-cover"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => removeExistingImage(index)}
+                    className="absolute right-2 top-2 rounded-full bg-white p-2 text-red-600 shadow transition hover:bg-red-50"
+                    aria-label="Remove existing image"
+                  >
+                    <Trash2 size={16} />
+                  </button>
+                  {index === 0 && (
+                    <p className="bg-[#fff5ef] px-3 py-2 text-xs font-semibold text-[#c62828]">
+                      Existing Image
+                    </p>
                   )}
+                </div>
+              ))}
+
+              {previews.map((preview, index) => (
+                <div
+                  key={`new-${index}`}
+                  className="relative overflow-hidden rounded-xl border border-[#eadbd2]"
+                >
+                  <img
+                    src={preview}
+                    alt={`New menu image ${index + 1}`}
+                    className="h-36 w-full object-cover"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => removeNewImage(index)}
+                    className="absolute right-2 top-2 rounded-full bg-white p-2 text-red-600 shadow transition hover:bg-red-50"
+                    aria-label="Remove new image"
+                  >
+                    <Trash2 size={16} />
+                  </button>
+                  <p className="bg-[#fff5ef] px-3 py-2 text-xs font-semibold text-[#c62828]">
+                    New Image
+                  </p>
                 </div>
               ))}
             </div>
 
-            {images.length < 5 && (
-              <button
-                type="button"
-                onClick={addImageField}
-                className="mt-4 inline-flex items-center gap-2 rounded-xl border border-[#c62828] px-4 py-2.5 text-sm font-semibold text-[#c62828] transition hover:bg-[#fff5ef]"
-              >
-                <Plus size={17} />
-                Add Another Image
-              </button>
+            {existingImages.length + newImages.length < MAX_IMAGES && (
+              <label className="mt-5 flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-[#eadbd2] px-5 py-8 text-center transition hover:border-[#c62828] hover:bg-[#fffaf5]">
+                <ImagePlus className="mb-2 h-8 w-8 text-[#c62828]" />
+                <span className="text-sm font-semibold text-[#654b43]">
+                  Click to select images
+                </span>
+                <span className="mt-1 text-xs text-[#947d73]">
+                  JPG, PNG, WEBP · Maximum 5 MB each
+                </span>
+                <input
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp"
+                  multiple
+                  onChange={handleImageChange}
+                  className="hidden"
+                />
+              </label>
             )}
 
             <p className="mt-3 text-xs text-[#947d73]">
-              {images.filter((image) => image.trim()).length}/5 image URLs added
+              {existingImages.length + newImages.length}/5 images selected
             </p>
           </div>
 
@@ -456,7 +522,6 @@ export default function EditMenuItemPage() {
           <div className="rounded-xl bg-[#fff5ef] p-4 text-sm text-[#806d64]">
             <div className="flex gap-3">
               <Pizza className="mt-0.5 h-5 w-5 shrink-0 text-[#c62828]" />
-
               <p>
                 After editing, your menu item will return to{" "}
                 <strong>Pending</strong> status and require admin approval

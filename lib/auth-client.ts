@@ -13,17 +13,21 @@ export const authClient = createAuthClient({
           type: "string",
         },
         businessName: {
-          type: "string",
-        },
+  type: "string",
+  required: false,
+},
         subscriptionPlan: {
-          type: "string",
-        },
-        subscriptionExpiresAt: {
-          type: "date",
-        },
-        isBlocked: {
-          type: "boolean",
-        },
+  type: "string",
+  required: false,
+},
+subscriptionExpiresAt: {
+  type: "date",
+  required: false,
+},
+isBlocked: {
+  type: "boolean",
+  required: false,
+},
       },
     }),
   ],

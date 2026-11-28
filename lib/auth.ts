@@ -43,7 +43,7 @@ account: {
       create: {
         before: async (data, ctx) => {
           // Only process Google OAuth registration
-          if (ctx.path !== "/callback/:id") {
+          if (!ctx || ctx.path !== "/callback/:id") {
             return;
           }
 

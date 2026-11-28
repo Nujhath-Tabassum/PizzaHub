@@ -70,7 +70,7 @@ export default function AdminMenuItemsPage() {
         throw new Error(data.message || "Failed to load menu items.");
       }
 
-      setItems(data.menuItems || []);
+      setItems(data.items || []);
     } catch (err) {
       setError(
         err instanceof Error ? err.message : "Something went wrong."
