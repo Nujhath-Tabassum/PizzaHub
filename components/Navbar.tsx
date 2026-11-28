@@ -14,6 +14,7 @@ import {
   LogOut,
   ChevronDown,
   LoaderCircle,
+  ShoppingBag,
 } from "lucide-react";
 
 import {
@@ -81,7 +82,8 @@ export default function Navbar() {
     } catch (error) {
       console.error("Logout Error:", error);
 
-      alert(
+      // Replace browser alert with console logging.
+      console.error(
         error instanceof Error
           ? error.message
           : "Unable to sign out. Please try again."
@@ -92,7 +94,7 @@ export default function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-50 border-b border-[#eadfd4] bg-[#fffaf3]/95 py-2 backdrop-blur-xl">
+    <header className="sticky top-0 z-50 border-b border-[#eadfd4] bg-[#fffaf3]/95 py-3 backdrop-blur-xl">
       <nav className="mx-auto flex min-h-[68px] max-w-7xl items-center justify-between px-5 lg:px-8">
 
         {/* Logo */}
@@ -180,6 +182,17 @@ export default function Navbar() {
                     <LayoutDashboard className="mr-2 h-4 w-4" />
                     Dashboard
                   </DropdownMenuItem>
+
+                  {/* Customer My Orders */}
+                  {role === "customer" && (
+                    <DropdownMenuItem
+                      render={<Link href="/customer/orders" />}
+                      className="cursor-pointer rounded-lg py-2.5"
+                    >
+                      <ShoppingBag className="mr-2 h-4 w-4" />
+                      My Orders
+                    </DropdownMenuItem>
+                  )}
 
                   <DropdownMenuItem
                     render={<Link href="/profile-settings" />}
@@ -285,6 +298,18 @@ export default function Navbar() {
                       <LayoutDashboard size={18} />
                       Dashboard
                     </Link>
+
+                    {/* Customer My Orders */}
+                    {role === "customer" && (
+                      <Link
+                        href="/customer/orders"
+                        onClick={() => setMobileOpen(false)}
+                        className="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-[#574943] hover:bg-[#f7eee5]"
+                      >
+                        <ShoppingBag size={18} />
+                        My Orders
+                      </Link>
+                    )}
 
                     <Link
                       href="/profile-settings"
