@@ -333,26 +333,6 @@ PizzaHub-server/
 
 ---
 
-## 👩‍💻 Developer
-
-<div align="center">
-
-<a href="https://github.com/Nujhath-Tabassum">
-  <img src="https://github.com/Nujhath-Tabassum.png" width="120" alt="Developer GitHub Avatar"/>
-</a>
-
-### Syeda Nujhath Tabassum
-
-**Frontend Developer | CSE Student**
-
-<a href="https://github.com/Nujhath-Tabassum">
-  <img src="https://img.shields.io/badge/GitHub-Visit_Profile-181717?style=for-the-badge&logo=github" alt="GitHub Profile"/>
-</a>
-
-</div>
-
----
-
 <div align="center">
 
 ### 🍕 Made with passion for pizza lovers!
