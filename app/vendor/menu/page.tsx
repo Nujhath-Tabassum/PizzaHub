@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
@@ -148,19 +149,19 @@ export default function VendorMenuPage() {
   const getStatusStyle = (status: MenuItem["status"]) => {
     switch (status) {
       case "approved":
-        return "bg-green-100 text-green-700";
+        return "bg-green-100 text-green-700 dark:bg-green-950/50 dark:text-green-300";
       case "rejected":
-        return "bg-red-100 text-red-700";
+        return "bg-red-100 text-red-700 dark:bg-red-950/50 dark:text-red-300";
       case "pending":
-        return "bg-amber-100 text-amber-700";
+        return "bg-amber-100 text-amber-700 dark:bg-amber-950/50 dark:text-amber-300";
       default:
-        return "bg-gray-100 text-gray-700";
+        return "bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-300";
     }
   };
 
   if (isPending || loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#fffaf5]">
+      <div className="flex min-h-screen items-center justify-center bg-[#fffaf5] dark:bg-[#170908]">
         <LoaderCircle className="h-8 w-8 animate-spin text-[#c62828]" />
       </div>
     );
@@ -183,19 +184,19 @@ export default function VendorMenuPage() {
   ).length;
 
   return (
-    <main className="min-h-screen bg-[#fffaf5] px-5 py-10 sm:px-8">
+    <main className="min-h-screen bg-[#fffaf5] px-5 py-10 text-[#29201e] dark:bg-[#170908] dark:text-[#faf0e8] sm:px-8">
       <div className="mx-auto max-w-7xl">
         <div className="mb-8 flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
           <div>
-            <p className="mb-2 text-sm font-semibold uppercase tracking-wider text-[#c62828]">
+            <p className="mb-2 text-sm font-semibold uppercase tracking-wider text-[#c62828] dark:text-red-400">
               Vendor Dashboard
             </p>
 
-            <h1 className="text-3xl font-bold text-[#351c1c] sm:text-4xl">
+            <h1 className="text-3xl font-bold text-[#351c1c] dark:text-[#faf0e8] sm:text-4xl">
               My Menu Items
             </h1>
 
-            <p className="mt-2 text-[#806d64]">
+            <p className="mt-2 text-[#806d64] dark:text-gray-400">
               Manage your restaurant&apos;s menu items and availability.
             </p>
           </div>
@@ -211,23 +212,29 @@ export default function VendorMenuPage() {
 
         {/* Statistics */}
         <div className="mb-8 grid gap-4 sm:grid-cols-3">
-          <div className="rounded-2xl border border-[#f0e2d9] bg-white p-5 shadow-sm">
-            <p className="text-sm text-[#806d64]">Total Items</p>
-            <h2 className="mt-2 text-3xl font-bold text-[#351c1c]">
+          <div className="rounded-2xl border border-[#f0e2d9] bg-white p-5 shadow-sm dark:border-[#482323] dark:bg-[#241311]">
+            <p className="text-sm text-[#806d64] dark:text-gray-400">
+              Total Items
+            </p>
+            <h2 className="mt-2 text-3xl font-bold text-[#351c1c] dark:text-[#faf0e8]">
               {items.length}
             </h2>
           </div>
 
-          <div className="rounded-2xl border border-[#f0e2d9] bg-white p-5 shadow-sm">
-            <p className="text-sm text-[#806d64]">Approved Items</p>
-            <h2 className="mt-2 text-3xl font-bold text-green-600">
+          <div className="rounded-2xl border border-[#f0e2d9] bg-white p-5 shadow-sm dark:border-[#482323] dark:bg-[#241311]">
+            <p className="text-sm text-[#806d64] dark:text-gray-400">
+              Approved Items
+            </p>
+            <h2 className="mt-2 text-3xl font-bold text-green-600 dark:text-green-400">
               {approvedCount}
             </h2>
           </div>
 
-          <div className="rounded-2xl border border-[#f0e2d9] bg-white p-5 shadow-sm">
-            <p className="text-sm text-[#806d64]">Pending Approval</p>
-            <h2 className="mt-2 text-3xl font-bold text-amber-600">
+          <div className="rounded-2xl border border-[#f0e2d9] bg-white p-5 shadow-sm dark:border-[#482323] dark:bg-[#241311]">
+            <p className="text-sm text-[#806d64] dark:text-gray-400">
+              Pending Approval
+            </p>
+            <h2 className="mt-2 text-3xl font-bold text-amber-600 dark:text-amber-400">
               {pendingCount}
             </h2>
           </div>
@@ -235,17 +242,17 @@ export default function VendorMenuPage() {
 
         <div className="mb-5 flex items-center justify-between">
           <div>
-            <h2 className="text-xl font-bold text-[#351c1c]">
+            <h2 className="text-xl font-bold text-[#351c1c] dark:text-[#faf0e8]">
               Your Items
             </h2>
-            <p className="mt-1 text-sm text-[#806d64]">
+            <p className="mt-1 text-sm text-[#806d64] dark:text-gray-400">
               {activeCount} available out of {items.length} items
             </p>
           </div>
 
           <button
             onClick={fetchItems}
-            className="inline-flex items-center gap-2 rounded-lg border border-[#eadbd2] bg-white px-4 py-2 text-sm font-medium text-[#654b43] transition hover:bg-[#fff0e8]"
+            className="inline-flex items-center gap-2 rounded-lg border border-[#eadbd2] bg-white px-4 py-2 text-sm font-medium text-[#654b43] transition hover:bg-[#fff0e8] dark:border-[#482323] dark:bg-[#241311] dark:text-gray-300 dark:hover:bg-[#351c1c]"
           >
             <RefreshCw size={16} />
             Refresh
@@ -253,7 +260,7 @@ export default function VendorMenuPage() {
         </div>
 
         {error && (
-          <div className="mb-5 flex items-center justify-between rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
+          <div className="mb-5 flex items-center justify-between rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700 dark:border-red-900/60 dark:bg-red-950/30 dark:text-red-300">
             <p>{error}</p>
             <button
               onClick={() => setError("")}
@@ -265,16 +272,16 @@ export default function VendorMenuPage() {
         )}
 
         {items.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-[#e5cfc4] bg-white px-6 py-16 text-center">
-            <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-[#fff0e8]">
-              <Pizza className="h-8 w-8 text-[#c62828]" />
+          <div className="rounded-2xl border border-dashed border-[#e5cfc4] bg-white px-6 py-16 text-center dark:border-[#482323] dark:bg-[#241311]">
+            <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-[#fff0e8] dark:bg-[#351c1c]">
+              <Pizza className="h-8 w-8 text-[#c62828] dark:text-red-400" />
             </div>
 
-            <h3 className="text-xl font-bold text-[#351c1c]">
+            <h3 className="text-xl font-bold text-[#351c1c] dark:text-[#faf0e8]">
               No menu items yet
             </h3>
 
-            <p className="mx-auto mt-2 max-w-md text-sm text-[#806d64]">
+            <p className="mx-auto mt-2 max-w-md text-sm text-[#806d64] dark:text-gray-400">
               Start building your restaurant menu by adding your first pizza
               or food item.
             </p>
@@ -292,9 +299,9 @@ export default function VendorMenuPage() {
             {items.map((item) => (
               <div
                 key={item._id}
-                className="overflow-hidden rounded-2xl border border-[#f0e2d9] bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-md"
+                className="overflow-hidden rounded-2xl border border-[#f0e2d9] bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-md dark:border-[#482323] dark:bg-[#241311]"
               >
-                <div className="relative h-52 bg-[#fff0e8]">
+                <div className="relative h-52 bg-[#fff0e8] dark:bg-[#351c1c]">
                   {item.images?.[0] ? (
                     <img
                       src={item.images[0]}
@@ -303,7 +310,7 @@ export default function VendorMenuPage() {
                     />
                   ) : (
                     <div className="flex h-full items-center justify-center">
-                      <Pizza className="h-14 w-14 text-[#d7a69a]" />
+                      <Pizza className="h-14 w-14 text-[#d7a69a] dark:text-[#a56b60]" />
                     </div>
                   )}
 
@@ -319,34 +326,34 @@ export default function VendorMenuPage() {
                 <div className="p-5">
                   <div className="flex items-start justify-between gap-3">
                     <div>
-                      <h3 className="text-lg font-bold text-[#351c1c]">
+                      <h3 className="text-lg font-bold text-[#351c1c] dark:text-[#faf0e8]">
                         {item.itemName}
                       </h3>
-                      <p className="mt-1 text-sm text-[#947d73]">
+                      <p className="mt-1 text-sm text-[#947d73] dark:text-gray-400">
                         {item.category}
                       </p>
                     </div>
 
-                    <p className="whitespace-nowrap text-lg font-bold text-[#c62828]">
+                    <p className="whitespace-nowrap text-lg font-bold text-[#c62828] dark:text-red-400">
                       ৳{item.price}
                     </p>
                   </div>
 
-                  <p className="mt-3 line-clamp-2 text-sm leading-6 text-[#806d64]">
+                  <p className="mt-3 line-clamp-2 text-sm leading-6 text-[#806d64] dark:text-gray-400">
                     {item.description}
                   </p>
 
-                  <div className="mt-3 flex items-center gap-2 text-sm text-[#806d64]">
+                  <div className="mt-3 flex items-center gap-2 text-sm text-[#806d64] dark:text-gray-400">
                     <MapPin size={15} />
                     <span>{item.location}</span>
                   </div>
 
-                  <div className="mt-4 flex items-center justify-between border-t border-[#f2e8e2] pt-4">
+                  <div className="mt-4 flex items-center justify-between border-t border-[#f2e8e2] pt-4 dark:border-[#482323]">
                     <span
                       className={`rounded-full px-3 py-1 text-xs font-semibold ${
                         item.isAvailable
-                          ? "bg-green-100 text-green-700"
-                          : "bg-gray-100 text-gray-600"
+                          ? "bg-green-100 text-green-700 dark:bg-green-950/50 dark:text-green-300"
+                          : "bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-300"
                       }`}
                     >
                       {item.isAvailable ? "Available" : "Unavailable"}
@@ -360,7 +367,7 @@ export default function VendorMenuPage() {
                           ? "Deactivate item"
                           : "Activate item"
                       }
-                      className="rounded-lg p-2 text-[#806d64] transition hover:bg-[#fff0e8] hover:text-[#c62828] disabled:opacity-50"
+                      className="rounded-lg p-2 text-[#806d64] transition hover:bg-[#fff0e8] hover:text-[#c62828] disabled:opacity-50 dark:text-gray-400 dark:hover:bg-[#351c1c] dark:hover:text-red-400"
                     >
                       {processingId === item._id ? (
                         <LoaderCircle size={18} className="animate-spin" />
@@ -377,7 +384,7 @@ export default function VendorMenuPage() {
                       onClick={() =>
                         router.push(`/vendor/menu/edit/${item._id}`)
                       }
-                      className="flex flex-1 items-center justify-center gap-2 rounded-xl border border-[#eadbd2] py-2.5 text-sm font-semibold text-[#654b43] transition hover:bg-[#fff0e8]"
+                      className="flex flex-1 items-center justify-center gap-2 rounded-xl border border-[#eadbd2] py-2.5 text-sm font-semibold text-[#654b43] transition hover:bg-[#fff0e8] dark:border-[#482323] dark:text-gray-300 dark:hover:bg-[#351c1c]"
                     >
                       <Pencil size={16} />
                       Edit
@@ -386,7 +393,7 @@ export default function VendorMenuPage() {
                     <button
                       onClick={() => handleDelete(item._id)}
                       disabled={deletingId === item._id}
-                      className="flex flex-1 items-center justify-center gap-2 rounded-xl border border-red-200 py-2.5 text-sm font-semibold text-red-600 transition hover:bg-red-50 disabled:opacity-50"
+                      className="flex flex-1 items-center justify-center gap-2 rounded-xl border border-red-200 py-2.5 text-sm font-semibold text-red-600 transition hover:bg-red-50 disabled:opacity-50 dark:border-red-900/60 dark:text-red-400 dark:hover:bg-red-950/30"
                     >
                       {deletingId === item._id ? (
                         <LoaderCircle size={16} className="animate-spin" />

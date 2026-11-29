@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { authClient } from "@/lib/auth-client";
 
@@ -11,7 +12,6 @@ export default function LoginPage() {
   const [googleLoading, setGoogleLoading] = useState(false);
   const [error, setError] = useState("");
 
-  // Email and password login
   const handleLogin = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
@@ -42,7 +42,6 @@ export default function LoginPage() {
     }
   };
 
-  // Google login
   const handleGoogleLogin = async () => {
     setError("");
     setGoogleLoading(true);
@@ -66,30 +65,29 @@ export default function LoginPage() {
   };
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-orange-50 px-4 py-10">
+    <main className="flex min-h-screen items-center justify-center bg-orange-50 px-4 py-10 transition-colors dark:bg-[#170908]">
       <form
         onSubmit={handleLogin}
-        className="w-full max-w-md space-y-5 rounded-2xl bg-white p-8 shadow-lg"
+        className="w-full max-w-md space-y-5 rounded-2xl bg-white p-8 shadow-lg transition-colors dark:bg-[#231412]"
       >
         <div className="text-center">
           <h1 className="text-3xl font-bold text-red-600">
             Welcome Back
           </h1>
 
-          <p className="mt-2 text-gray-500">
+          <p className="mt-2 text-gray-500 dark:text-[#c4b5ae]">
             Sign in to PizzaHub
           </p>
         </div>
 
         {error && (
-          <p className="rounded-lg bg-red-100 p-3 text-sm text-red-600">
+          <p className="rounded-lg bg-red-100 p-3 text-sm text-red-600 dark:bg-red-950/50 dark:text-red-300">
             {error}
           </p>
         )}
 
-        {/* Email */}
         <div>
-          <label className="mb-1 block text-sm font-medium text-gray-700">
+          <label className="mb-1 block text-sm font-medium text-gray-700 dark:text-[#e8d9d1]">
             Email
           </label>
 
@@ -97,14 +95,13 @@ export default function LoginPage() {
             name="email"
             type="email"
             required
-            className="w-full rounded-lg border border-gray-300 p-3 text-gray-900 outline-none focus:border-red-500 focus:ring-2 focus:ring-red-100"
+            className="w-full rounded-lg border border-gray-300 bg-white p-3 text-gray-900 outline-none focus:border-red-500 focus:ring-2 focus:ring-red-100 dark:border-[#55332e] dark:bg-[#170908] dark:text-[#faf0e8] dark:placeholder:text-[#8e7b74] dark:focus:ring-red-950"
             placeholder="you@example.com"
           />
         </div>
 
-        {/* Password */}
         <div>
-          <label className="mb-1 block text-sm font-medium text-gray-700">
+          <label className="mb-1 block text-sm font-medium text-gray-700 dark:text-[#e8d9d1]">
             Password
           </label>
 
@@ -112,12 +109,11 @@ export default function LoginPage() {
             name="password"
             type="password"
             required
-            className="w-full rounded-lg border border-gray-300 p-3 text-gray-900 outline-none focus:border-red-500 focus:ring-2 focus:ring-red-100"
+            className="w-full rounded-lg border border-gray-300 bg-white p-3 text-gray-900 outline-none focus:border-red-500 focus:ring-2 focus:ring-red-100 dark:border-[#55332e] dark:bg-[#170908] dark:text-[#faf0e8] dark:placeholder:text-[#8e7b74] dark:focus:ring-red-950"
             placeholder="Your password"
           />
         </div>
 
-        {/* Email Login */}
         <button
           type="submit"
           disabled={loading || googleLoading}
@@ -126,23 +122,21 @@ export default function LoginPage() {
           {loading ? "Signing In..." : "Sign In"}
         </button>
 
-        {/* Divider */}
         <div className="flex items-center gap-3">
-          <div className="h-px flex-1 bg-gray-200" />
+          <div className="h-px flex-1 bg-gray-200 dark:bg-[#55332e]" />
 
-          <span className="text-sm text-gray-400">
+          <span className="text-sm text-gray-400 dark:text-[#a99890]">
             OR
           </span>
 
-          <div className="h-px flex-1 bg-gray-200" />
+          <div className="h-px flex-1 bg-gray-200 dark:bg-[#55332e]" />
         </div>
 
-        {/* Google Login */}
         <button
           type="button"
           onClick={handleGoogleLogin}
           disabled={loading || googleLoading}
-          className="flex w-full items-center justify-center gap-3 rounded-lg border border-gray-300 p-3 font-medium text-gray-700 transition hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-60"
+          className="flex w-full items-center justify-center gap-3 rounded-lg border border-gray-300 bg-white p-3 font-medium text-gray-700 transition hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-60 dark:border-[#55332e] dark:bg-[#1e100e] dark:text-[#faf0e8] dark:hover:bg-[#32201c]"
         >
           <svg
             viewBox="0 0 48 48"
@@ -170,15 +164,14 @@ export default function LoginPage() {
           {googleLoading ? "Connecting to Google..." : "Continue with Google"}
         </button>
 
-        {/* Signup Link */}
-        <p className="text-center text-sm text-gray-600">
+        <p className="text-center text-sm text-gray-600 dark:text-[#c4b5ae]">
           Don&apos;t have an account?{" "}
-          <a
+          <Link
             href="/signup"
-            className="font-semibold text-red-600 hover:text-red-700"
+            className="font-semibold text-red-600 hover:text-red-700 dark:text-[#ed7772]"
           >
             Create Account
-          </a>
+          </Link>
         </p>
       </form>
     </main>

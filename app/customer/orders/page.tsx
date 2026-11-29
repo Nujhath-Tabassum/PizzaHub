@@ -103,7 +103,6 @@ export default function CustomerOrdersPage() {
         throw new Error(data.message || "Failed to cancel order.");
       }
 
-      // Update the order status immediately
       setOrders((currentOrders) =>
         currentOrders.map((order) =>
           order._id === orderId
@@ -128,21 +127,21 @@ export default function CustomerOrdersPage() {
   const getStatusStyle = (status: Order["status"]) => {
     switch (status) {
       case "pending":
-        return "bg-yellow-100 text-yellow-700";
+        return "bg-yellow-100 text-yellow-700 dark:bg-yellow-950 dark:text-yellow-300";
       case "accepted":
-        return "bg-green-100 text-green-700";
+        return "bg-green-100 text-green-700 dark:bg-green-950 dark:text-green-300";
       case "rejected":
-        return "bg-red-100 text-red-700";
+        return "bg-red-100 text-red-700 dark:bg-red-950 dark:text-red-300";
       case "cancelled":
-        return "bg-gray-100 text-gray-700";
+        return "bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-300";
       default:
-        return "bg-gray-100 text-gray-700";
+        return "bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-300";
     }
   };
 
   if (isPending || loading) {
     return (
-      <main className="flex min-h-screen items-center justify-center bg-orange-50">
+      <main className="flex min-h-screen items-center justify-center bg-orange-50 transition-colors dark:bg-[#170908]">
         <LoaderCircle className="h-8 w-8 animate-spin text-red-600" />
       </main>
     );
@@ -153,30 +152,29 @@ export default function CustomerOrdersPage() {
   }
 
   return (
-    <main className="min-h-screen bg-orange-50 px-4 py-12">
+    <main className="min-h-screen bg-orange-50 px-4 py-12 text-gray-900 transition-colors dark:bg-[#170908] dark:text-[#faf0e8]">
       <div className="mx-auto max-w-6xl">
-
         {/* Header */}
         <div className="mb-8">
           <Link
             href="/customer/dashboard"
-            className="mb-5 inline-flex items-center gap-2 text-gray-600 transition hover:text-red-600"
+            className="mb-5 inline-flex items-center gap-2 text-gray-600 transition hover:text-red-600 dark:text-gray-400 dark:hover:text-red-400"
           >
             <ArrowLeft size={18} />
             Back to Dashboard
           </Link>
 
           <div className="flex items-center gap-3">
-            <div className="rounded-xl bg-red-100 p-3 text-red-600">
+            <div className="rounded-xl bg-red-100 p-3 text-red-600 dark:bg-red-950 dark:text-red-400">
               <ShoppingBag size={26} />
             </div>
 
             <div>
-              <h1 className="text-3xl font-bold text-gray-900">
+              <h1 className="text-3xl font-bold text-gray-900 dark:text-[#faf0e8]">
                 My Orders
               </h1>
 
-              <p className="mt-1 text-gray-600">
+              <p className="mt-1 text-gray-600 dark:text-gray-400">
                 View and track all your pizza orders.
               </p>
             </div>
@@ -185,39 +183,41 @@ export default function CustomerOrdersPage() {
 
         {/* Success Message */}
         {message && (
-          <div className="mb-6 rounded-xl bg-green-100 p-4 text-green-700">
+          <div className="mb-6 rounded-xl bg-green-100 p-4 text-green-700 dark:bg-green-950 dark:text-green-300">
             {message}
           </div>
         )}
 
         {/* Error Message */}
         {error && (
-          <div className="mb-6 rounded-xl bg-red-100 p-4 text-red-700">
+          <div className="mb-6 rounded-xl bg-red-100 p-4 text-red-700 dark:bg-red-950 dark:text-red-300">
             {error}
           </div>
         )}
 
         {/* Order Count */}
-        <div className="mb-6 rounded-xl bg-white p-5 shadow-sm">
-          <p className="text-sm text-gray-500">Total Orders</p>
+        <div className="mb-6 rounded-xl border border-transparent bg-white p-5 shadow-sm dark:border-[#482323] dark:bg-[#241311]">
+          <p className="text-sm text-gray-500 dark:text-gray-400">
+            Total Orders
+          </p>
 
-          <p className="mt-1 text-3xl font-bold text-gray-900">
+          <p className="mt-1 text-3xl font-bold text-gray-900 dark:text-[#faf0e8]">
             {orders.length}
           </p>
         </div>
 
         {/* Empty State */}
         {orders.length === 0 && (
-          <div className="rounded-2xl bg-white px-6 py-16 text-center shadow-sm">
-            <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-orange-100 text-orange-600">
+          <div className="rounded-2xl bg-white px-6 py-16 text-center shadow-sm dark:border dark:border-[#482323] dark:bg-[#241311]">
+            <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-orange-100 text-orange-600 dark:bg-[#3b1c18] dark:text-orange-300">
               <Package size={32} />
             </div>
 
-            <h2 className="text-xl font-bold text-gray-900">
+            <h2 className="text-xl font-bold text-gray-900 dark:text-[#faf0e8]">
               No Orders Yet
             </h2>
 
-            <p className="mt-2 text-gray-500">
+            <p className="mt-2 text-gray-500 dark:text-gray-400">
               You haven&apos;t placed any orders yet. Explore our menu and find your favorite pizza!
             </p>
 
@@ -236,10 +236,9 @@ export default function CustomerOrdersPage() {
             {orders.map((order) => (
               <div
                 key={order._id}
-                className="overflow-hidden rounded-2xl bg-white shadow-sm transition hover:shadow-md"
+                className="overflow-hidden rounded-2xl border border-transparent bg-white shadow-sm transition hover:shadow-md dark:border-[#482323] dark:bg-[#241311]"
               >
                 <div className="grid gap-5 p-5 sm:grid-cols-[180px_1fr] sm:p-6">
-
                   {/* Pizza Image */}
                   <div className="overflow-hidden rounded-xl">
                     <img
@@ -254,11 +253,11 @@ export default function CustomerOrdersPage() {
                     <div>
                       <div className="flex flex-wrap items-start justify-between gap-3">
                         <div>
-                          <h2 className="text-xl font-bold text-gray-900">
+                          <h2 className="text-xl font-bold text-gray-900 dark:text-[#faf0e8]">
                             {order.itemName}
                           </h2>
 
-                          <p className="mt-1 text-sm text-gray-500">
+                          <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
                             Order ID: {order._id}
                           </p>
                         </div>
@@ -272,19 +271,19 @@ export default function CustomerOrdersPage() {
                         </span>
                       </div>
 
-                      <p className="mt-4 text-2xl font-bold text-red-600">
+                      <p className="mt-4 text-2xl font-bold text-red-600 dark:text-red-400">
                         ৳{order.price}
                       </p>
 
-                      <div className="mt-4 grid gap-3 text-sm text-gray-600 sm:grid-cols-2">
+                      <div className="mt-4 grid gap-3 text-sm text-gray-600 dark:text-gray-400 sm:grid-cols-2">
                         <div className="flex items-start gap-2">
                           <CalendarDays
                             size={18}
-                            className="shrink-0 text-red-500"
+                            className="shrink-0 text-red-500 dark:text-red-400"
                           />
 
                           <div>
-                            <p className="font-medium text-gray-800">
+                            <p className="font-medium text-gray-800 dark:text-gray-200">
                               Delivery Date
                             </p>
 
@@ -299,11 +298,11 @@ export default function CustomerOrdersPage() {
                         <div className="flex items-start gap-2">
                           <MapPin
                             size={18}
-                            className="shrink-0 text-red-500"
+                            className="shrink-0 text-red-500 dark:text-red-400"
                           />
 
                           <div>
-                            <p className="font-medium text-gray-800">
+                            <p className="font-medium text-gray-800 dark:text-gray-200">
                               Delivery Address
                             </p>
 
@@ -313,12 +312,12 @@ export default function CustomerOrdersPage() {
                       </div>
 
                       {order.message && (
-                        <div className="mt-4 rounded-lg bg-orange-50 p-3">
-                          <p className="text-sm font-medium text-gray-800">
+                        <div className="mt-4 rounded-lg bg-orange-50 p-3 dark:bg-[#351a15]">
+                          <p className="text-sm font-medium text-gray-800 dark:text-gray-200">
                             Additional Message
                           </p>
 
-                          <p className="mt-1 text-sm text-gray-600">
+                          <p className="mt-1 text-sm text-gray-600 dark:text-gray-400">
                             {order.message}
                           </p>
                         </div>
@@ -326,8 +325,8 @@ export default function CustomerOrdersPage() {
                     </div>
 
                     {/* Order Actions */}
-                    <div className="flex flex-wrap items-center justify-between gap-3 border-t pt-4">
-                      <p className="text-sm text-gray-500">
+                    <div className="flex flex-wrap items-center justify-between gap-3 border-t border-gray-200 pt-4 dark:border-[#482323]">
+                      <p className="text-sm text-gray-500 dark:text-gray-400">
                         Placed on{" "}
                         {new Date(order.createdAt).toLocaleDateString()}
                       </p>
@@ -337,7 +336,7 @@ export default function CustomerOrdersPage() {
                           type="button"
                           onClick={() => handleCancelOrder(order._id)}
                           disabled={cancellingOrderId === order._id}
-                          className="inline-flex items-center gap-2 rounded-lg border border-red-200 px-4 py-2 text-sm font-semibold text-red-600 transition hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-60"
+                          className="inline-flex items-center gap-2 rounded-lg border border-red-200 px-4 py-2 text-sm font-semibold text-red-600 transition hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-60 dark:border-red-900 dark:text-red-400 dark:hover:bg-red-950"
                         >
                           {cancellingOrderId === order._id ? (
                             <>

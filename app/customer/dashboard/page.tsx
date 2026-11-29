@@ -78,7 +78,7 @@ export default function CustomerDashboard() {
 
   if (isPending || !session || session.user.role !== "customer") {
     return (
-      <div className="flex min-h-[70vh] items-center justify-center bg-[#fffaf5]">
+      <div className="flex min-h-[70vh] items-center justify-center bg-[#fffaf5] transition-colors dark:bg-[#170908]">
         <LoaderCircle className="animate-spin text-[#a51d26]" size={35} />
       </div>
     );
@@ -100,30 +100,29 @@ export default function CustomerDashboard() {
       value: totalOrders,
       description: "All your orders",
       icon: ShoppingBag,
-      color: "bg-orange-50 text-orange-600",
+      color: "bg-orange-50 text-orange-600 dark:bg-orange-950 dark:text-orange-300",
     },
     {
       title: "Pending Orders",
       value: pendingOrders,
       description: "Waiting for confirmation",
       icon: Clock3,
-      color: "bg-amber-50 text-amber-600",
+      color: "bg-amber-50 text-amber-600 dark:bg-amber-950 dark:text-amber-300",
     },
     {
       title: "Accepted Orders",
       value: acceptedOrders,
       description: "Confirmed by vendors",
       icon: CheckCircle2,
-      color: "bg-green-50 text-green-600",
+      color: "bg-green-50 text-green-600 dark:bg-green-950 dark:text-green-300",
     },
   ];
 
   const recentOrders = orders.slice(0, 3);
 
   return (
-    <main className="min-h-screen bg-[#fffaf5]">
+    <main className="min-h-screen bg-[#fffaf5] text-[#392b27] transition-colors dark:bg-[#170908] dark:text-[#faf0e8]">
       <div className="mx-auto max-w-7xl px-5 py-10 sm:px-8 lg:py-12">
-
         {/* Welcome Section */}
         <section className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#781b22] via-[#a51d26] to-[#c33b32] p-7 text-white shadow-lg sm:p-10">
           <div className="relative z-10 max-w-2xl">
@@ -163,10 +162,10 @@ export default function CustomerDashboard() {
         {/* Statistics */}
         <section className="mt-10">
           <div className="mb-5">
-            <h2 className="text-xl font-bold text-[#392b27]">
+            <h2 className="text-xl font-bold text-[#392b27] dark:text-[#faf0e8]">
               Your Order Overview
             </h2>
-            <p className="mt-1 text-sm text-[#89776e]">
+            <p className="mt-1 text-sm text-[#89776e] dark:text-gray-400">
               Keep track of your ordering activity.
             </p>
           </div>
@@ -178,19 +177,19 @@ export default function CustomerDashboard() {
               return (
                 <div
                   key={stat.title}
-                  className="rounded-2xl border border-[#f0e5dc] bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-md"
+                  className="rounded-2xl border border-[#f0e5dc] bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-md dark:border-[#482323] dark:bg-[#241311]"
                 >
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="text-sm font-medium text-[#89776e]">
+                      <p className="text-sm font-medium text-[#89776e] dark:text-gray-400">
                         {stat.title}
                       </p>
 
-                      <h3 className="mt-3 text-3xl font-bold text-[#392b27]">
+                      <h3 className="mt-3 text-3xl font-bold text-[#392b27] dark:text-[#faf0e8]">
                         {loadingOrders ? "--" : stat.value}
                       </h3>
 
-                      <p className="mt-2 text-xs text-[#a18f86]">
+                      <p className="mt-2 text-xs text-[#a18f86] dark:text-gray-500">
                         {stat.description}
                       </p>
                     </div>
@@ -211,17 +210,17 @@ export default function CustomerDashboard() {
         <section className="mt-10">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
-              <h2 className="text-xl font-bold text-[#392b27]">
+              <h2 className="text-xl font-bold text-[#392b27] dark:text-[#faf0e8]">
                 Recent Orders
               </h2>
-              <p className="mt-1 text-sm text-[#89776e]">
+              <p className="mt-1 text-sm text-[#89776e] dark:text-gray-400">
                 Your latest pizza orders in one place.
               </p>
             </div>
 
             <Link
               href="/customer/orders"
-              className="inline-flex items-center gap-2 text-sm font-semibold text-[#a51d26] transition hover:text-[#781b22]"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-[#a51d26] transition hover:text-[#781b22] dark:text-red-400 dark:hover:text-red-300"
             >
               View All Orders
               <ArrowRight size={16} />
@@ -229,15 +228,15 @@ export default function CustomerDashboard() {
           </div>
 
           {loadingOrders ? (
-            <div className="mt-5 flex items-center justify-center rounded-3xl border border-[#f0e5dc] bg-white py-16">
+            <div className="mt-5 flex items-center justify-center rounded-3xl border border-[#f0e5dc] bg-white py-16 dark:border-[#482323] dark:bg-[#241311]">
               <LoaderCircle className="animate-spin text-[#a51d26]" size={30} />
-              <span className="ml-3 text-sm text-[#89776e]">
+              <span className="ml-3 text-sm text-[#89776e] dark:text-gray-400">
                 Loading your orders...
               </span>
             </div>
           ) : error ? (
-            <div className="mt-5 rounded-3xl border border-red-200 bg-white px-6 py-12 text-center">
-              <p className="text-sm text-red-600">{error}</p>
+            <div className="mt-5 rounded-3xl border border-red-200 bg-white px-6 py-12 text-center dark:border-red-900 dark:bg-[#241311]">
+              <p className="text-sm text-red-600 dark:text-red-400">{error}</p>
               <button
                 onClick={() => window.location.reload()}
                 className="mt-4 inline-flex items-center gap-2 rounded-full bg-[#a51d26] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#851820]"
@@ -251,7 +250,7 @@ export default function CustomerDashboard() {
               {recentOrders.map((order) => (
                 <div
                   key={order._id}
-                  className="flex flex-col gap-4 rounded-2xl border border-[#f0e5dc] bg-white p-5 shadow-sm sm:flex-row sm:items-center"
+                  className="flex flex-col gap-4 rounded-2xl border border-[#f0e5dc] bg-white p-5 shadow-sm sm:flex-row sm:items-center dark:border-[#482323] dark:bg-[#241311]"
                 >
                   <img
                     src={order.itemImage}
@@ -260,13 +259,13 @@ export default function CustomerDashboard() {
                   />
 
                   <div className="flex-1">
-                    <h3 className="font-bold text-[#392b27]">
+                    <h3 className="font-bold text-[#392b27] dark:text-[#faf0e8]">
                       {order.itemName}
                     </h3>
-                    <p className="mt-1 text-sm text-[#89776e]">
+                    <p className="mt-1 text-sm text-[#89776e] dark:text-gray-400">
                       Delivery: {order.deliveryDate}
                     </p>
-                    <p className="mt-1 text-sm font-semibold text-[#a51d26]">
+                    <p className="mt-1 text-sm font-semibold text-[#a51d26] dark:text-red-400">
                       ৳{order.price}
                     </p>
                   </div>
@@ -274,12 +273,12 @@ export default function CustomerDashboard() {
                   <span
                     className={`w-fit rounded-full px-4 py-2 text-xs font-semibold capitalize ${
                       order.status === "accepted"
-                        ? "bg-green-50 text-green-700"
+                        ? "bg-green-50 text-green-700 dark:bg-green-950 dark:text-green-300"
                         : order.status === "pending"
-                          ? "bg-amber-50 text-amber-700"
+                          ? "bg-amber-50 text-amber-700 dark:bg-amber-950 dark:text-amber-300"
                           : order.status === "cancelled"
-                            ? "bg-gray-100 text-gray-600"
-                            : "bg-red-50 text-red-700"
+                            ? "bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-300"
+                            : "bg-red-50 text-red-700 dark:bg-red-950 dark:text-red-300"
                     }`}
                   >
                     {order.status}
@@ -298,16 +297,16 @@ export default function CustomerDashboard() {
               </div>
             </div>
           ) : (
-            <div className="mt-5 flex flex-col items-center justify-center rounded-3xl border border-dashed border-[#e8d6c9] bg-white px-6 py-14 text-center shadow-sm">
-              <div className="flex h-20 w-20 items-center justify-center rounded-full bg-[#fff0e7]">
-                <PackageOpen size={35} className="text-[#b83a32]" />
+            <div className="mt-5 flex flex-col items-center justify-center rounded-3xl border border-dashed border-[#e8d6c9] bg-white px-6 py-14 text-center shadow-sm dark:border-[#482323] dark:bg-[#241311]">
+              <div className="flex h-20 w-20 items-center justify-center rounded-full bg-[#fff0e7] dark:bg-[#3b1c18]">
+                <PackageOpen size={35} className="text-[#b83a32] dark:text-red-400" />
               </div>
 
-              <h3 className="mt-6 text-lg font-bold text-[#392b27]">
+              <h3 className="mt-6 text-lg font-bold text-[#392b27] dark:text-[#faf0e8]">
                 Your order history starts here!
               </h3>
 
-              <p className="mt-2 max-w-md text-sm leading-6 text-[#89776e]">
+              <p className="mt-2 max-w-md text-sm leading-6 text-[#89776e] dark:text-gray-400">
                 You haven&apos;t placed any orders yet. Browse our delicious
                 pizza collection and find your new favorite.
               </p>

@@ -66,42 +66,42 @@ const statCards = [
     key: "totalUsers",
     description: "Registered accounts",
     icon: Users,
-    color: "bg-blue-50 text-blue-600",
+    color: "bg-blue-50 text-blue-600 dark:bg-blue-950/50 dark:text-blue-400",
   },
   {
     title: "Total Vendors",
     key: "totalVendors",
     description: "Restaurant owners",
     icon: Store,
-    color: "bg-orange-50 text-orange-600",
+    color: "bg-orange-50 text-orange-600 dark:bg-orange-950/50 dark:text-orange-400",
   },
   {
     title: "Total Customers",
     key: "totalCustomers",
     description: "Registered customers",
     icon: UserRound,
-    color: "bg-purple-50 text-purple-600",
+    color: "bg-purple-50 text-purple-600 dark:bg-purple-950/50 dark:text-purple-400",
   },
   {
     title: "Total Menu Items",
     key: "totalMenuItems",
     description: "Submitted menu items",
     icon: Pizza,
-    color: "bg-red-50 text-[#a51d26]",
+    color: "bg-red-50 text-[#a51d26] dark:bg-red-950/50 dark:text-red-400",
   },
   {
     title: "Pending Items",
     key: "pendingMenuItems",
     description: "Awaiting approval",
     icon: Clock,
-    color: "bg-amber-50 text-amber-600",
+    color: "bg-amber-50 text-amber-600 dark:bg-amber-950/50 dark:text-amber-400",
   },
   {
     title: "Total Transactions",
     key: "totalTransactions",
     description: "Vendor subscriptions",
     icon: CreditCard,
-    color: "bg-green-50 text-green-600",
+    color: "bg-green-50 text-green-600 dark:bg-green-950/50 dark:text-green-400",
   },
 ] as const;
 
@@ -110,6 +110,15 @@ const chartColors = {
   green: "#16a34a",
   amber: "#f59e0b",
   blue: "#3b82f6",
+};
+
+const chartText = "var(--muted-foreground)";
+
+const chartTooltipStyle = {
+  backgroundColor: "var(--card)",
+  border: "1px solid var(--border)",
+  borderRadius: "12px",
+  color: "var(--card-foreground)",
 };
 
 export default function AdminDashboardPage() {
@@ -162,7 +171,7 @@ export default function AdminDashboardPage() {
 
   if (isPending || loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#fffaf5]">
+      <div className="flex min-h-screen items-center justify-center bg-[#fffaf5] dark:bg-[#170908]">
         <LoaderCircle size={34} className="animate-spin text-[#a51d26]" />
       </div>
     );
@@ -192,7 +201,7 @@ export default function AdminDashboardPage() {
   ];
 
   return (
-    <main className="min-h-screen px-5 py-8 md:px-8 lg:px-10">
+    <main className="min-h-screen bg-[#fffaf5] px-5 py-8 text-[#29201e] dark:bg-[#170908] dark:text-[#faf0e8] md:px-8 lg:px-10">
       <section className="relative mb-10 overflow-hidden rounded-[28px] bg-gradient-to-r from-[#762126] via-[#a52d2e] to-[#bd4938] px-7 py-10 text-white shadow-lg md:px-10 md:py-12">
         <div className="absolute -right-16 -top-28 h-80 w-80 rounded-full border-[35px] border-white/5" />
         <div className="absolute -bottom-32 right-44 h-72 w-72 rounded-full border-[35px] border-white/5" />
@@ -226,19 +235,19 @@ export default function AdminDashboardPage() {
       </section>
 
       <section className="mb-6">
-        <p className="text-sm font-medium text-[#a51d26]">
+        <p className="text-sm font-medium text-[#a51d26] dark:text-red-400">
           Administration
         </p>
-        <h2 className="mt-1 text-2xl font-bold text-[#29201e] md:text-3xl">
+        <h2 className="mt-1 text-2xl font-bold text-[#29201e] dark:text-[#faf0e8] md:text-3xl">
           Platform Overview
         </h2>
-        <p className="mt-2 text-sm text-[#8a7771]">
+        <p className="mt-2 text-sm text-[#8a7771] dark:text-[#b0a19a]">
           Here&apos;s what&apos;s happening across your PizzaHub platform.
         </p>
       </section>
 
       {error && (
-        <div className="mb-6 flex flex-col gap-3 rounded-2xl border border-red-200 bg-red-50 p-5 text-sm text-red-700 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mb-6 flex flex-col gap-3 rounded-2xl border border-red-200 bg-red-50 p-5 text-sm text-red-700 dark:border-red-900 dark:bg-red-950/40 dark:text-red-300 sm:flex-row sm:items-center sm:justify-between">
           <span>{error}</span>
           <button onClick={fetchDashboard} className="font-semibold underline">
             Try again
@@ -250,10 +259,10 @@ export default function AdminDashboardPage() {
         <>
           <section>
             <div className="mb-5">
-              <h3 className="text-xl font-bold text-[#29201e]">
+              <h3 className="text-xl font-bold text-[#29201e] dark:text-[#faf0e8]">
                 Platform Statistics
               </h3>
-              <p className="mt-1 text-sm text-[#8a7771]">
+              <p className="mt-1 text-sm text-[#8a7771] dark:text-[#b0a19a]">
                 Important numbers at a glance.
               </p>
             </div>
@@ -266,10 +275,10 @@ export default function AdminDashboardPage() {
                 return (
                   <div
                     key={card.key}
-                    className="rounded-[22px] border border-[#f0e2dc] bg-white p-6 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-md"
+                    className="rounded-[22px] border border-[#f0e2dc] bg-white p-6 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-md dark:border-white/10 dark:bg-[#231412]"
                   >
                     <div className="flex items-center justify-between">
-                      <p className="text-sm font-medium text-[#8a7771]">
+                      <p className="text-sm font-medium text-[#8a7771] dark:text-[#b0a19a]">
                         {card.title}
                       </p>
 
@@ -278,11 +287,11 @@ export default function AdminDashboardPage() {
                       </div>
                     </div>
 
-                    <h3 className="mt-5 text-3xl font-bold text-[#29201e]">
+                    <h3 className="mt-5 text-3xl font-bold text-[#29201e] dark:text-[#faf0e8]">
                       {value.toLocaleString()}
                     </h3>
 
-                    <p className="mt-2 text-xs text-[#a18e87]">
+                    <p className="mt-2 text-xs text-[#a18e87] dark:text-[#b0a19a]">
                       {card.description}
                     </p>
                   </div>
@@ -293,10 +302,10 @@ export default function AdminDashboardPage() {
 
           <section className="mt-10">
             <div className="mb-5">
-              <h3 className="text-xl font-bold text-[#29201e]">
+              <h3 className="text-xl font-bold text-[#29201e] dark:text-[#faf0e8]">
                 Activity Overview
               </h3>
-              <p className="mt-1 text-sm text-[#8a7771]">
+              <p className="mt-1 text-sm text-[#8a7771] dark:text-[#b0a19a]">
                 Visualize menu submissions and customer orders.
               </p>
             </div>
@@ -306,17 +315,17 @@ export default function AdminDashboardPage() {
                 title="Menu Item Status"
                 description="Approved and pending menu submissions"
                 icon={<Pizza size={21} />}
-                iconColor="bg-red-50 text-[#a51d26]"
+                iconColor="bg-red-50 text-[#a51d26] dark:bg-red-950/50 dark:text-red-400"
               >
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart
                     data={menuChartData}
                     margin={{ top: 10, right: 10, left: -20, bottom: 5 }}
                   >
-                    <CartesianGrid strokeDasharray="3 3" vertical={false} />
-                    <XAxis dataKey="name" tick={{ fill: "#8a7771", fontSize: 12 }} />
-                    <YAxis allowDecimals={false} tick={{ fill: "#8a7771", fontSize: 12 }} />
-                    <Tooltip />
+                    <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="var(--border)" />
+                    <XAxis dataKey="name" tick={{ fill: chartText, fontSize: 12 }} />
+                    <YAxis allowDecimals={false} tick={{ fill: chartText, fontSize: 12 }} />
+                    <Tooltip contentStyle={chartTooltipStyle} />
                     <Bar dataKey="count" name="Menu Items" radius={[8, 8, 0, 0]}>
                       <Cell fill={chartColors.green} />
                       <Cell fill={chartColors.amber} />
@@ -329,17 +338,17 @@ export default function AdminDashboardPage() {
                 title="Order Status"
                 description="Customer order status overview"
                 icon={<ShoppingBag size={21} />}
-                iconColor="bg-orange-50 text-orange-600"
+                iconColor="bg-orange-50 text-orange-600 dark:bg-orange-950/50 dark:text-orange-400"
               >
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart
                     data={orderChartData}
                     margin={{ top: 10, right: 10, left: -20, bottom: 5 }}
                   >
-                    <CartesianGrid strokeDasharray="3 3" vertical={false} />
-                    <XAxis dataKey="name" tick={{ fill: "#8a7771", fontSize: 12 }} />
-                    <YAxis allowDecimals={false} tick={{ fill: "#8a7771", fontSize: 12 }} />
-                    <Tooltip />
+                    <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="var(--border)" />
+                    <XAxis dataKey="name" tick={{ fill: chartText, fontSize: 12 }} />
+                    <YAxis allowDecimals={false} tick={{ fill: chartText, fontSize: 12 }} />
+                    <Tooltip contentStyle={chartTooltipStyle} />
                     <Bar dataKey="count" name="Orders" radius={[8, 8, 0, 0]}>
                       <Cell fill={chartColors.amber} />
                       <Cell fill={chartColors.green} />
@@ -353,10 +362,10 @@ export default function AdminDashboardPage() {
 
           <section className="mt-10">
             <div className="mb-5">
-              <h3 className="text-xl font-bold text-[#29201e]">
+              <h3 className="text-xl font-bold text-[#29201e] dark:text-[#faf0e8]">
                 Transaction Overview
               </h3>
-              <p className="mt-1 text-sm text-[#8a7771]">
+              <p className="mt-1 text-sm text-[#8a7771] dark:text-[#b0a19a]">
                 Monitor vendor subscription payments.
               </p>
             </div>
@@ -366,30 +375,30 @@ export default function AdminDashboardPage() {
                 title="Total Transactions"
                 value={stats.totalTransactions}
                 icon={<CreditCard size={22} />}
-                color="bg-purple-50 text-purple-600"
+                color="bg-purple-50 text-purple-600 dark:bg-purple-950/50 dark:text-purple-400"
               />
 
               <TransactionCard
                 title="Successful Payments"
                 value={stats.paidTransactions}
                 icon={<CheckCircle size={22} />}
-                color="bg-green-50 text-green-600"
+                color="bg-green-50 text-green-600 dark:bg-green-950/50 dark:text-green-400"
               />
 
               <TransactionCard
                 title="Failed Payments"
                 value={stats.failedTransactions}
                 icon={<XCircle size={22} />}
-                color="bg-red-50 text-red-600"
+                color="bg-red-50 text-red-600 dark:bg-red-950/50 dark:text-red-400"
               />
             </div>
 
-            <div className="mt-6 rounded-[22px] border border-[#f0e2dc] bg-white p-6 shadow-sm">
+            <div className="mt-6 rounded-[22px] border border-[#f0e2dc] bg-white p-6 shadow-sm dark:border-white/10 dark:bg-[#231412]">
               <div className="mb-5">
-                <h4 className="text-lg font-bold text-[#29201e]">
+                <h4 className="text-lg font-bold text-[#29201e] dark:text-[#faf0e8]">
                   Payment Status Distribution
                 </h4>
-                <p className="mt-1 text-xs text-[#8a7771]">
+                <p className="mt-1 text-xs text-[#8a7771] dark:text-[#b0a19a]">
                   Successful and failed subscription payments.
                 </p>
               </div>
@@ -411,7 +420,7 @@ export default function AdminDashboardPage() {
                         <Cell fill={chartColors.green} />
                         <Cell fill={chartColors.red} />
                       </Pie>
-                      <Tooltip />
+                      <Tooltip contentStyle={chartTooltipStyle} />
                     </PieChart>
                   </ResponsiveContainer>
                 </div>
@@ -420,11 +429,11 @@ export default function AdminDashboardPage() {
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-3">
                       <span className="h-3 w-3 rounded-full bg-green-600" />
-                      <span className="text-sm font-medium text-[#66534e]">
+                      <span className="text-sm font-medium text-[#66534e] dark:text-[#c5b5ae]">
                         Paid Transactions
                       </span>
                     </div>
-                    <span className="font-bold text-[#29201e]">
+                    <span className="font-bold text-[#29201e] dark:text-[#faf0e8]">
                       {stats.paidTransactions}
                     </span>
                   </div>
@@ -432,20 +441,20 @@ export default function AdminDashboardPage() {
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-3">
                       <span className="h-3 w-3 rounded-full bg-red-600" />
-                      <span className="text-sm font-medium text-[#66534e]">
+                      <span className="text-sm font-medium text-[#66534e] dark:text-[#c5b5ae]">
                         Failed Transactions
                       </span>
                     </div>
-                    <span className="font-bold text-[#29201e]">
+                    <span className="font-bold text-[#29201e] dark:text-[#faf0e8]">
                       {stats.failedTransactions}
                     </span>
                   </div>
 
-                  <div className="border-t border-[#f0e2dc] pt-4">
-                    <p className="text-sm text-[#8a7771]">
+                  <div className="border-t border-[#f0e2dc] pt-4 dark:border-white/10">
+                    <p className="text-sm text-[#8a7771] dark:text-[#b0a19a]">
                       Total Transactions
                     </p>
-                    <p className="mt-1 text-2xl font-bold text-[#29201e]">
+                    <p className="mt-1 text-2xl font-bold text-[#29201e] dark:text-[#faf0e8]">
                       {stats.totalTransactions.toLocaleString()}
                     </p>
                   </div>
@@ -453,18 +462,18 @@ export default function AdminDashboardPage() {
               </div>
             </div>
 
-            <div className="mt-5 rounded-[22px] border border-[#f0e2dc] bg-white p-6 shadow-sm">
+            <div className="mt-5 rounded-[22px] border border-[#f0e2dc] bg-white p-6 shadow-sm dark:border-white/10 dark:bg-[#231412]">
               <div className="flex items-center gap-3">
-                <div className="rounded-xl bg-orange-50 p-3 text-orange-600">
+                <div className="rounded-xl bg-orange-50 p-3 text-orange-600 dark:bg-orange-950/50 dark:text-orange-400">
                   <Wallet size={22} />
                 </div>
 
                 <div>
-                  <p className="text-sm text-[#8a7771]">
+                  <p className="text-sm text-[#8a7771] dark:text-[#b0a19a]">
                     Total Subscription Revenue
                   </p>
 
-                  <h4 className="mt-1 text-2xl font-bold text-[#29201e]">
+                  <h4 className="mt-1 text-2xl font-bold text-[#29201e] dark:text-[#faf0e8]">
                     {Object.entries(stats.revenueByCurrency || {})
                       .map(
                         ([currency, amount]) =>
@@ -478,32 +487,32 @@ export default function AdminDashboardPage() {
           </section>
 
           <section className="mt-10 grid gap-5 md:grid-cols-2">
-            <div className="rounded-[22px] bg-gradient-to-r from-[#fff0e8] to-[#fff8f2] p-6">
+            <div className="rounded-[22px] bg-gradient-to-r from-[#fff0e8] to-[#fff8f2] p-6 dark:from-[#32201c] dark:to-[#271714]">
               <div className="flex items-center gap-3">
-                <div className="rounded-xl bg-white p-3 text-[#a51d26]">
+                <div className="rounded-xl bg-white p-3 text-[#a51d26] dark:bg-[#3b2420] dark:text-red-400">
                   <TrendingUp size={22} />
                 </div>
                 <div>
-                  <h4 className="font-bold text-[#29201e]">
+                  <h4 className="font-bold text-[#29201e] dark:text-[#faf0e8]">
                     Platform Growth
                   </h4>
-                  <p className="mt-1 text-sm text-[#8a7771]">
+                  <p className="mt-1 text-sm text-[#8a7771] dark:text-[#b0a19a]">
                     {stats.totalUsers} registered users on PizzaHub.
                   </p>
                 </div>
               </div>
             </div>
 
-            <div className="rounded-[22px] bg-gradient-to-r from-[#fff0e8] to-[#fff8f2] p-6">
+            <div className="rounded-[22px] bg-gradient-to-r from-[#fff0e8] to-[#fff8f2] p-6 dark:from-[#32201c] dark:to-[#271714]">
               <div className="flex items-center gap-3">
-                <div className="rounded-xl bg-white p-3 text-[#a51d26]">
+                <div className="rounded-xl bg-white p-3 text-[#a51d26] dark:bg-[#3b2420] dark:text-red-400">
                   <Clock size={22} />
                 </div>
                 <div>
-                  <h4 className="font-bold text-[#29201e]">
+                  <h4 className="font-bold text-[#29201e] dark:text-[#faf0e8]">
                     Items Awaiting Review
                   </h4>
-                  <p className="mt-1 text-sm text-[#8a7771]">
+                  <p className="mt-1 text-sm text-[#8a7771] dark:text-[#b0a19a]">
                     {stats.pendingMenuItems} menu items need admin attention.
                   </p>
                 </div>
@@ -514,7 +523,7 @@ export default function AdminDashboardPage() {
       )}
 
       {!stats && !error && (
-        <div className="rounded-[22px] border border-[#f0e2dc] bg-white p-10 text-center text-sm text-[#8a7771]">
+        <div className="rounded-[22px] border border-[#f0e2dc] bg-white p-10 text-center text-sm text-[#8a7771] dark:border-white/10 dark:bg-[#231412] dark:text-[#b0a19a]">
           No dashboard information is available.
         </div>
       )}
@@ -536,11 +545,15 @@ function ChartCard({
   children: React.ReactNode;
 }) {
   return (
-    <div className="rounded-[22px] border border-[#f0e2dc] bg-white p-6 shadow-sm">
+    <div className="rounded-[22px] border border-[#f0e2dc] bg-white p-6 shadow-sm dark:border-white/10 dark:bg-[#231412]">
       <div className="mb-6 flex items-center justify-between">
         <div>
-          <h4 className="text-lg font-bold text-[#29201e]">{title}</h4>
-          <p className="mt-1 text-xs text-[#8a7771]">{description}</p>
+          <h4 className="text-lg font-bold text-[#29201e] dark:text-[#faf0e8]">
+            {title}
+          </h4>
+          <p className="mt-1 text-xs text-[#8a7771] dark:text-[#b0a19a]">
+            {description}
+          </p>
         </div>
 
         <div className={`rounded-xl p-3 ${iconColor}`}>{icon}</div>
@@ -563,13 +576,15 @@ function TransactionCard({
   color: string;
 }) {
   return (
-    <div className="rounded-[22px] border border-[#f0e2dc] bg-white p-6 shadow-sm">
+    <div className="rounded-[22px] border border-[#f0e2dc] bg-white p-6 shadow-sm dark:border-white/10 dark:bg-[#231412]">
       <div className="flex items-center justify-between">
-        <p className="text-sm font-medium text-[#8a7771]">{title}</p>
+        <p className="text-sm font-medium text-[#8a7771] dark:text-[#b0a19a]">
+          {title}
+        </p>
         <div className={`rounded-xl p-3 ${color}`}>{icon}</div>
       </div>
 
-      <p className="mt-5 text-3xl font-bold text-[#29201e]">
+      <p className="mt-5 text-3xl font-bold text-[#29201e] dark:text-[#faf0e8]">
         {value.toLocaleString()}
       </p>
     </div>

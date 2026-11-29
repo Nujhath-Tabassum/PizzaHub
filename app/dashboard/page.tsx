@@ -28,8 +28,10 @@ export default function DashboardPage() {
   }, [session, isPending, router]);
 
   return (
-    <div className="flex min-h-screen items-center justify-center">
-      <p className="text-gray-500">Redirecting to your dashboard...</p>
+    <div className="flex min-h-screen items-center justify-center bg-[#fffaf5] transition-colors dark:bg-[#170908]">
+      <p className="text-gray-500 dark:text-[#c4b5ae]">
+        Redirecting to your dashboard...
+      </p>
     </div>
   );
 }

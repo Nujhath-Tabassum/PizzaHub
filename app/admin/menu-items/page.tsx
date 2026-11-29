@@ -165,35 +165,35 @@ export default function AdminMenuItemsPage() {
       label: "Total Items",
       value: items.length,
       icon: ClipboardList,
-      color: "text-gray-800",
-      bg: "bg-gray-100",
+      color: "text-gray-800 dark:text-[#faf0e8]",
+      bg: "bg-gray-100 dark:bg-[#322220]",
     },
     {
       label: "Pending Review",
       value: items.filter((item) => item.status === "pending").length,
       icon: Clock3,
-      color: "text-amber-600",
-      bg: "bg-amber-50",
+      color: "text-amber-600 dark:text-amber-400",
+      bg: "bg-amber-50 dark:bg-amber-950/40",
     },
     {
       label: "Approved",
       value: items.filter((item) => item.status === "approved").length,
       icon: BadgeCheck,
-      color: "text-green-600",
-      bg: "bg-green-50",
+      color: "text-green-600 dark:text-green-400",
+      bg: "bg-green-50 dark:bg-green-950/40",
     },
     {
       label: "Rejected",
       value: items.filter((item) => item.status === "rejected").length,
       icon: Ban,
-      color: "text-red-600",
-      bg: "bg-red-50",
+      color: "text-red-600 dark:text-red-400",
+      bg: "bg-red-50 dark:bg-red-950/40",
     },
   ];
 
   if (session.isPending || (role === "admin" && loading)) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#fffaf5]">
+      <div className="flex min-h-screen items-center justify-center bg-[#fffaf5] dark:bg-[#170908]">
         <LoaderCircle className="h-8 w-8 animate-spin text-[#a51d26]" />
       </div>
     );
@@ -204,22 +204,22 @@ export default function AdminMenuItemsPage() {
   }
 
   return (
-    <main className="min-h-screen bg-[#fffaf5] px-5 py-8 sm:px-8 lg:px-10 xl:px-12">
+    <main className="min-h-screen bg-[#fffaf5] px-5 py-8 text-[#29201e] transition-colors dark:bg-[#170908] dark:text-[#faf0e8] sm:px-8 lg:px-10 xl:px-12">
       <div className="mx-auto w-full max-w-[1600px]">
         <div className="mb-8 flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
           <div>
             <div className="mb-2 flex items-center gap-2">
               <span className="h-2 w-2 rounded-full bg-[#a51d26]" />
-              <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#a51d26]">
+              <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#a51d26] dark:text-[#ffaaa5]">
                 Administration
               </p>
             </div>
 
-            <h1 className="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
+            <h1 className="text-3xl font-bold tracking-tight text-gray-900 dark:text-[#faf0e8] sm:text-4xl">
               Manage Menu Items
             </h1>
 
-            <p className="mt-2 text-sm text-gray-500 sm:text-base">
+            <p className="mt-2 text-sm text-gray-500 dark:text-[#b0a19a] sm:text-base">
               Review vendor submissions and manage your platform&apos;s menu.
             </p>
           </div>
@@ -227,7 +227,7 @@ export default function AdminMenuItemsPage() {
           <button
             onClick={fetchItems}
             disabled={loading}
-            className="flex items-center justify-center gap-2 self-start rounded-xl border border-gray-200 bg-white px-5 py-3 text-sm font-semibold text-gray-700 shadow-sm transition hover:border-[#a51d26] hover:text-[#a51d26] disabled:opacity-50 sm:self-center"
+            className="flex items-center justify-center gap-2 self-start rounded-xl border border-gray-200 bg-white px-5 py-3 text-sm font-semibold text-gray-700 shadow-sm transition hover:border-[#a51d26] hover:text-[#a51d26] disabled:opacity-50 dark:border-[#ffffff1f] dark:bg-[#231412] dark:text-[#d6c5bd] dark:hover:text-[#ffaaa5] sm:self-center"
           >
             <RefreshCw
               size={17}
@@ -238,14 +238,14 @@ export default function AdminMenuItemsPage() {
         </div>
 
         {message && (
-          <div className="mb-6 flex items-center gap-3 rounded-xl border border-green-200 bg-green-50 px-5 py-4 text-sm font-medium text-green-700">
+          <div className="mb-6 flex items-center gap-3 rounded-xl border border-green-200 bg-green-50 px-5 py-4 text-sm font-medium text-green-700 dark:border-green-900 dark:bg-green-950/40 dark:text-green-300">
             <CheckCircle size={18} />
             {message}
           </div>
         )}
 
         {error && (
-          <div className="mb-6 flex items-center gap-3 rounded-xl border border-red-200 bg-red-50 px-5 py-4 text-sm font-medium text-red-700">
+          <div className="mb-6 flex items-center gap-3 rounded-xl border border-red-200 bg-red-50 px-5 py-4 text-sm font-medium text-red-700 dark:border-red-900 dark:bg-red-950/40 dark:text-red-300">
             <XCircle size={18} />
             {error}
           </div>
@@ -258,10 +258,10 @@ export default function AdminMenuItemsPage() {
             return (
               <div
                 key={stat.label}
-                className="rounded-2xl border border-orange-100 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md sm:p-6"
+                className="rounded-2xl border border-orange-100 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md dark:border-[#ffffff1f] dark:bg-[#231412] sm:p-6"
               >
                 <div className="flex items-center justify-between">
-                  <p className="text-sm font-medium text-gray-500">
+                  <p className="text-sm font-medium text-gray-500 dark:text-[#b0a19a]">
                     {stat.label}
                   </p>
 
@@ -278,11 +278,11 @@ export default function AdminMenuItemsPage() {
           })}
         </div>
 
-        <div className="mb-7 rounded-2xl border border-orange-100 bg-white p-4 shadow-sm sm:p-5">
+        <div className="mb-7 rounded-2xl border border-orange-100 bg-white p-4 shadow-sm dark:border-[#ffffff1f] dark:bg-[#231412] sm:p-5">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-center">
             <div className="relative flex-1">
               <Search
-                className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"
+                className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 dark:text-[#b0a19a]"
                 size={19}
               />
 
@@ -291,14 +291,14 @@ export default function AdminMenuItemsPage() {
                 placeholder="Search by item name, category or location..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="w-full rounded-xl border border-gray-200 bg-[#fffdfb] py-3.5 pl-12 pr-4 text-sm text-gray-800 outline-none transition placeholder:text-gray-400 focus:border-[#a51d26] focus:ring-2 focus:ring-[#a51d26]/10"
+                className="w-full rounded-xl border border-gray-200 bg-[#fffdfb] py-3.5 pl-12 pr-4 text-sm text-gray-800 outline-none transition placeholder:text-gray-400 focus:border-[#a51d26] focus:ring-2 focus:ring-[#a51d26]/10 dark:border-[#ffffff1f] dark:bg-[#170908] dark:text-[#faf0e8] dark:placeholder:text-[#8f817b]"
               />
             </div>
 
             <select
               value={filter}
               onChange={(e) => setFilter(e.target.value)}
-              className="w-full rounded-xl border border-gray-200 bg-[#fffdfb] px-4 py-3.5 text-sm font-medium text-gray-700 outline-none transition focus:border-[#a51d26] lg:w-52"
+              className="w-full rounded-xl border border-gray-200 bg-[#fffdfb] px-4 py-3.5 text-sm font-medium text-gray-700 outline-none transition focus:border-[#a51d26] dark:border-[#ffffff1f] dark:bg-[#170908] dark:text-[#faf0e8] lg:w-52"
             >
               <option value="all">All Items</option>
               <option value="pending">Pending</option>
@@ -307,14 +307,14 @@ export default function AdminMenuItemsPage() {
             </select>
           </div>
 
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-gray-100 pt-4">
-            <p className="text-sm text-gray-500">
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-gray-100 pt-4 dark:border-[#ffffff1f]">
+            <p className="text-sm text-gray-500 dark:text-[#b0a19a]">
               Showing{" "}
-              <span className="font-semibold text-gray-800">
+              <span className="font-semibold text-gray-800 dark:text-[#faf0e8]">
                 {filteredItems.length}
               </span>{" "}
               of{" "}
-              <span className="font-semibold text-gray-800">
+              <span className="font-semibold text-gray-800 dark:text-[#faf0e8]">
                 {items.length}
               </span>{" "}
               menu items
@@ -326,7 +326,7 @@ export default function AdminMenuItemsPage() {
                   setSearch("");
                   setFilter("all");
                 }}
-                className="text-sm font-semibold text-[#a51d26] transition hover:text-[#81151c]"
+                className="text-sm font-semibold text-[#a51d26] transition hover:text-[#81151c] dark:text-[#ffaaa5] dark:hover:text-[#ffc3bd]"
               >
                 Clear filters
               </button>
@@ -335,18 +335,18 @@ export default function AdminMenuItemsPage() {
         </div>
 
         {filteredItems.length === 0 ? (
-          <div className="flex min-h-[360px] flex-col items-center justify-center rounded-2xl border border-orange-100 bg-white px-6 py-16 text-center shadow-sm">
-            <div className="mb-5 flex h-20 w-20 items-center justify-center rounded-full bg-[#fff1ed]">
-              <UtensilsCrossed className="text-[#a51d26]" size={34} />
+          <div className="flex min-h-[360px] flex-col items-center justify-center rounded-2xl border border-orange-100 bg-white px-6 py-16 text-center shadow-sm dark:border-[#ffffff1f] dark:bg-[#231412]">
+            <div className="mb-5 flex h-20 w-20 items-center justify-center rounded-full bg-[#fff1ed] dark:bg-[#402624]">
+              <UtensilsCrossed className="text-[#a51d26] dark:text-[#ffaaa5]" size={34} />
             </div>
 
-            <h2 className="text-xl font-bold text-gray-900">
+            <h2 className="text-xl font-bold text-gray-900 dark:text-[#faf0e8]">
               {items.length === 0
                 ? "No menu items yet"
                 : "No matching menu items"}
             </h2>
 
-            <p className="mt-2 max-w-md text-sm leading-6 text-gray-500">
+            <p className="mt-2 max-w-md text-sm leading-6 text-gray-500 dark:text-[#b0a19a]">
               {items.length === 0
                 ? "Menu items submitted by vendors will appear here when they are added."
                 : "We couldn't find any items matching your search or selected filter. Try adjusting your filters."}
@@ -369,9 +369,9 @@ export default function AdminMenuItemsPage() {
             {filteredItems.map((item) => (
               <div
                 key={item._id}
-                className="group overflow-hidden rounded-2xl border border-orange-100 bg-white shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg"
+                className="group overflow-hidden rounded-2xl border border-orange-100 bg-white shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg dark:border-[#ffffff1f] dark:bg-[#231412]"
               >
-                <div className="relative h-52 overflow-hidden bg-orange-50">
+                <div className="relative h-52 overflow-hidden bg-orange-50 dark:bg-[#322220]">
                   {item.images?.[0] ? (
                     <img
                       src={item.images[0]}
@@ -382,7 +382,7 @@ export default function AdminMenuItemsPage() {
                     <div className="flex h-full items-center justify-center">
                       <UtensilsCrossed
                         size={48}
-                        className="text-orange-200"
+                        className="text-orange-200 dark:text-[#80665d]"
                       />
                     </div>
                   )}
@@ -390,10 +390,10 @@ export default function AdminMenuItemsPage() {
                   <span
                     className={`absolute right-4 top-4 rounded-full px-3.5 py-1.5 text-xs font-bold capitalize shadow-sm ${
                       item.status === "approved"
-                        ? "bg-green-100 text-green-700"
+                        ? "bg-green-100 text-green-700 dark:bg-green-950 dark:text-green-300"
                         : item.status === "rejected"
-                          ? "bg-red-100 text-red-700"
-                          : "bg-amber-100 text-amber-700"
+                          ? "bg-red-100 text-red-700 dark:bg-red-950 dark:text-red-300"
+                          : "bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-300"
                     }`}
                   >
                     {item.status}
@@ -408,47 +408,49 @@ export default function AdminMenuItemsPage() {
 
                 <div className="p-5 sm:p-6">
                   <div className="mb-5">
-                    <div className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#a51d26]">
+                    <div className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#a51d26] dark:text-[#ffaaa5]">
                       <Tag size={13} />
                       {item.category}
                     </div>
 
-                    <h2 className="text-xl font-bold text-gray-900">
+                    <h2 className="text-xl font-bold text-gray-900 dark:text-[#faf0e8]">
                       {item.itemName}
                     </h2>
 
-                    <p className="mt-2 line-clamp-2 text-sm leading-6 text-gray-500">
+                    <p className="mt-2 line-clamp-2 text-sm leading-6 text-gray-500 dark:text-[#b0a19a]">
                       {item.description}
                     </p>
                   </div>
 
-                  <div className="mb-5 space-y-3 rounded-xl bg-[#fffaf5] p-4">
+                  <div className="mb-5 space-y-3 rounded-xl bg-[#fffaf5] p-4 dark:bg-[#170908]">
                     <div className="flex items-center justify-between gap-3">
-                      <span className="text-sm text-gray-500">Price</span>
-                      <span className="text-lg font-bold text-[#a51d26]">
+                      <span className="text-sm text-gray-500 dark:text-[#b0a19a]">
+                        Price
+                      </span>
+                      <span className="text-lg font-bold text-[#a51d26] dark:text-[#ffaaa5]">
                         ৳{Number(item.price).toLocaleString("en-BD")}
                       </span>
                     </div>
 
                     <div className="flex items-center justify-between gap-3">
-                      <span className="flex items-center gap-2 text-sm text-gray-500">
+                      <span className="flex items-center gap-2 text-sm text-gray-500 dark:text-[#b0a19a]">
                         <MapPin size={15} />
                         Location
                       </span>
-                      <span className="text-right text-sm font-medium text-gray-800">
+                      <span className="text-right text-sm font-medium text-gray-800 dark:text-[#faf0e8]">
                         {item.location || "Not specified"}
                       </span>
                     </div>
 
                     <div className="flex items-center justify-between gap-3">
-                      <span className="text-sm text-gray-500">
+                      <span className="text-sm text-gray-500 dark:text-[#b0a19a]">
                         Availability
                       </span>
                       <span
                         className={`text-sm font-semibold ${
                           item.isAvailable
-                            ? "text-green-600"
-                            : "text-red-600"
+                            ? "text-green-600 dark:text-green-400"
+                            : "text-red-600 dark:text-red-400"
                         }`}
                       >
                         {item.isAvailable ? "Available" : "Unavailable"}
@@ -500,7 +502,7 @@ export default function AdminMenuItemsPage() {
                           { isAvailable: !item.isAvailable }
                         )
                       }
-                      className="flex items-center justify-center gap-2 rounded-xl border border-gray-200 px-3 py-3 text-sm font-semibold text-gray-700 transition hover:border-[#a51d26] hover:bg-[#fff8f5] hover:text-[#a51d26] disabled:opacity-50"
+                      className="flex items-center justify-center gap-2 rounded-xl border border-gray-200 px-3 py-3 text-sm font-semibold text-gray-700 transition hover:border-[#a51d26] hover:bg-[#fff8f5] hover:text-[#a51d26] disabled:opacity-50 dark:border-[#ffffff1f] dark:text-[#d6c5bd] dark:hover:bg-[#402624] dark:hover:text-[#ffaaa5]"
                     >
                       {item.isAvailable ? (
                         <EyeOff size={16} />
@@ -521,7 +523,7 @@ export default function AdminMenuItemsPage() {
                           deleteItem(item._id);
                         }
                       }}
-                      className="flex items-center justify-center gap-2 rounded-xl border border-red-200 px-3 py-3 text-sm font-semibold text-red-600 transition hover:bg-red-50 disabled:opacity-50"
+                      className="flex items-center justify-center gap-2 rounded-xl border border-red-200 px-3 py-3 text-sm font-semibold text-red-600 transition hover:bg-red-50 disabled:opacity-50 dark:border-red-900 dark:text-red-400 dark:hover:bg-red-950/40"
                     >
                       <Trash2 size={16} />
                       Delete
@@ -529,7 +531,7 @@ export default function AdminMenuItemsPage() {
                   </div>
 
                   {actionId === item._id && (
-                    <p className="mt-4 flex items-center justify-center gap-2 text-xs font-medium text-gray-500">
+                    <p className="mt-4 flex items-center justify-center gap-2 text-xs font-medium text-gray-500 dark:text-[#b0a19a]">
                       <LoaderCircle size={14} className="animate-spin" />
                       Updating menu item...
                     </p>

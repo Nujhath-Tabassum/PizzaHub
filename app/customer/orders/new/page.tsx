@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
@@ -93,7 +92,6 @@ export default function NewOrderPage() {
 
     if (!item) return;
 
-    // Save the form reference before the asynchronous request
     const form = e.currentTarget;
 
     setError("");
@@ -123,7 +121,6 @@ export default function NewOrderPage() {
 
       setSuccess("Your order has been placed successfully!");
 
-      // Reset using the saved form reference
       form.reset();
     } catch (err) {
       setError(
@@ -139,7 +136,7 @@ export default function NewOrderPage() {
   // Authentication loading state
   if (isPending) {
     return (
-      <main className="flex min-h-screen items-center justify-center bg-orange-50">
+      <main className="flex min-h-screen items-center justify-center bg-orange-50 transition-colors dark:bg-[#170908]">
         <LoaderCircle className="h-8 w-8 animate-spin text-red-600" />
       </main>
     );
@@ -152,7 +149,7 @@ export default function NewOrderPage() {
   // Menu item loading state
   if (loading) {
     return (
-      <main className="flex min-h-screen items-center justify-center bg-orange-50">
+      <main className="flex min-h-screen items-center justify-center bg-orange-50 transition-colors dark:bg-[#170908]">
         <LoaderCircle className="h-8 w-8 animate-spin text-red-600" />
       </main>
     );
@@ -161,13 +158,13 @@ export default function NewOrderPage() {
   // Missing item ID
   if (!itemId) {
     return (
-      <main className="flex min-h-screen items-center justify-center bg-orange-50 px-4">
+      <main className="flex min-h-screen items-center justify-center bg-orange-50 px-4 transition-colors dark:bg-[#170908]">
         <div className="text-center">
-          <h1 className="text-2xl font-bold text-gray-800">
+          <h1 className="text-2xl font-bold text-gray-800 dark:text-[#faf0e8]">
             Invalid Menu Item
           </h1>
 
-          <p className="mt-2 text-gray-600">
+          <p className="mt-2 text-gray-600 dark:text-gray-400">
             No menu item was selected for this order.
           </p>
 
@@ -185,13 +182,13 @@ export default function NewOrderPage() {
   // Menu item not found
   if (!item) {
     return (
-      <main className="flex min-h-screen items-center justify-center bg-orange-50 px-4">
+      <main className="flex min-h-screen items-center justify-center bg-orange-50 px-4 transition-colors dark:bg-[#170908]">
         <div className="text-center">
-          <h1 className="text-2xl font-bold text-gray-800">
+          <h1 className="text-2xl font-bold text-gray-800 dark:text-[#faf0e8]">
             Menu Item Not Found
           </h1>
 
-          <p className="mt-2 text-gray-600">
+          <p className="mt-2 text-gray-600 dark:text-gray-400">
             {error || "This menu item may no longer be available."}
           </p>
 
@@ -216,11 +213,11 @@ export default function NewOrderPage() {
   ].join("-");
 
   return (
-    <main className="min-h-screen bg-orange-50 px-4 py-12">
+    <main className="min-h-screen bg-orange-50 px-4 py-12 text-gray-900 transition-colors dark:bg-[#170908] dark:text-[#faf0e8]">
       <div className="mx-auto max-w-5xl">
         <button
           onClick={() => router.back()}
-          className="mb-6 flex items-center gap-2 text-gray-600 transition hover:text-red-600"
+          className="mb-6 flex items-center gap-2 text-gray-600 transition hover:text-red-600 dark:text-gray-400 dark:hover:text-red-400"
         >
           <ArrowLeft size={18} />
           Back to Details
@@ -228,7 +225,7 @@ export default function NewOrderPage() {
 
         <div className="grid gap-8 md:grid-cols-2">
           {/* Menu Item Summary */}
-          <div className="overflow-hidden rounded-2xl bg-white shadow-lg">
+          <div className="overflow-hidden rounded-2xl bg-white shadow-lg dark:bg-[#241311]">
             <img
               src={item.images?.[0] || "/images/Banner.jpeg"}
               alt={item.itemName}
@@ -236,25 +233,25 @@ export default function NewOrderPage() {
             />
 
             <div className="space-y-4 p-6">
-              <h1 className="text-2xl font-bold text-gray-900">
+              <h1 className="text-2xl font-bold text-gray-900 dark:text-[#faf0e8]">
                 {item.itemName}
               </h1>
 
-              <p className="text-gray-600">
+              <p className="text-gray-600 dark:text-gray-400">
                 {item.description}
               </p>
 
-              <div className="flex items-center gap-2 text-gray-500">
+              <div className="flex items-center gap-2 text-gray-500 dark:text-gray-400">
                 <MapPin size={18} />
                 {item.location}
               </div>
 
-              <div className="border-t pt-4">
-                <p className="text-sm text-gray-500">
+              <div className="border-t border-gray-200 pt-4 dark:border-[#482323]">
+                <p className="text-sm text-gray-500 dark:text-gray-400">
                   Item Price
                 </p>
 
-                <p className="text-3xl font-bold text-red-600">
+                <p className="text-3xl font-bold text-red-600 dark:text-red-400">
                   ৳{item.price}
                 </p>
               </div>
@@ -262,23 +259,23 @@ export default function NewOrderPage() {
           </div>
 
           {/* Order Form */}
-          <div className="rounded-2xl bg-white p-6 shadow-lg sm:p-8">
-            <h2 className="text-2xl font-bold text-gray-900">
+          <div className="rounded-2xl bg-white p-6 shadow-lg dark:bg-[#241311] sm:p-8">
+            <h2 className="text-2xl font-bold text-gray-900 dark:text-[#faf0e8]">
               Place Your Order
             </h2>
 
-            <p className="mt-2 text-sm text-gray-500">
+            <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">
               Provide your delivery information below.
             </p>
 
             {error && (
-              <p className="mt-5 rounded-lg bg-red-100 p-3 text-sm text-red-700">
+              <p className="mt-5 rounded-lg bg-red-100 p-3 text-sm text-red-700 dark:bg-red-950 dark:text-red-300">
                 {error}
               </p>
             )}
 
             {success && (
-              <div className="mt-5 rounded-lg bg-green-100 p-3 text-sm text-green-700">
+              <div className="mt-5 rounded-lg bg-green-100 p-3 text-sm text-green-700 dark:bg-green-950 dark:text-green-300">
                 {success}
 
                 <button
@@ -294,7 +291,7 @@ export default function NewOrderPage() {
             <form onSubmit={handleOrder} className="mt-6 space-y-5">
               {/* Delivery Date */}
               <div>
-                <label className="mb-2 flex items-center gap-2 text-sm font-medium text-gray-700">
+                <label className="mb-2 flex items-center gap-2 text-sm font-medium text-gray-700 dark:text-gray-300">
                   <CalendarDays size={18} />
                   Delivery Date
                 </label>
@@ -304,13 +301,13 @@ export default function NewOrderPage() {
                   name="deliveryDate"
                   min={minDate}
                   required
-                  className="w-full rounded-lg border border-gray-300 p-3 text-gray-900 outline-none focus:border-red-500 focus:ring-2 focus:ring-red-100"
+                  className="w-full rounded-lg border border-gray-300 bg-white p-3 text-gray-900 outline-none transition focus:border-red-500 focus:ring-2 focus:ring-red-100 dark:border-[#65403a] dark:bg-[#170908] dark:text-[#faf0e8] dark:focus:border-red-400 dark:focus:ring-red-950"
                 />
               </div>
 
               {/* Delivery Address */}
               <div>
-                <label className="mb-2 block text-sm font-medium text-gray-700">
+                <label className="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300">
                   Delivery Address
                 </label>
 
@@ -320,13 +317,13 @@ export default function NewOrderPage() {
                   rows={3}
                   maxLength={300}
                   placeholder="Enter your complete delivery address"
-                  className="w-full resize-none rounded-lg border border-gray-300 p-3 text-gray-900 outline-none focus:border-red-500 focus:ring-2 focus:ring-red-100"
+                  className="w-full resize-none rounded-lg border border-gray-300 bg-white p-3 text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-red-500 focus:ring-2 focus:ring-red-100 dark:border-[#65403a] dark:bg-[#170908] dark:text-[#faf0e8] dark:placeholder:text-gray-500 dark:focus:border-red-400 dark:focus:ring-red-950"
                 />
               </div>
 
               {/* Optional Message */}
               <div>
-                <label className="mb-2 block text-sm font-medium text-gray-700">
+                <label className="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300">
                   Additional Message (Optional)
                 </label>
 
@@ -335,17 +332,17 @@ export default function NewOrderPage() {
                   rows={3}
                   maxLength={500}
                   placeholder="Any special instructions?"
-                  className="w-full resize-none rounded-lg border border-gray-300 p-3 text-gray-900 outline-none focus:border-red-500 focus:ring-2 focus:ring-red-100"
+                  className="w-full resize-none rounded-lg border border-gray-300 bg-white p-3 text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-red-500 focus:ring-2 focus:ring-red-100 dark:border-[#65403a] dark:bg-[#170908] dark:text-[#faf0e8] dark:placeholder:text-gray-500 dark:focus:border-red-400 dark:focus:ring-red-950"
                 />
               </div>
 
               {/* Total Amount */}
-              <div className="flex items-center justify-between border-t pt-4">
-                <span className="font-medium text-gray-700">
+              <div className="flex items-center justify-between border-t border-gray-200 pt-4 dark:border-[#482323]">
+                <span className="font-medium text-gray-700 dark:text-gray-300">
                   Total Amount
                 </span>
 
-                <span className="text-2xl font-bold text-red-600">
+                <span className="text-2xl font-bold text-red-600 dark:text-red-400">
                   ৳{item.price}
                 </span>
               </div>

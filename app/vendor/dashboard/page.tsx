@@ -5,7 +5,6 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import {
   Pizza,
-  ShoppingBag,
   Clock,
   CheckCircle,
   Plus,
@@ -120,7 +119,7 @@ export default function VendorDashboard() {
 
   if (isPending || !session || session.user.role !== "vendor" || loading) {
     return (
-      <div className="flex min-h-[60vh] items-center justify-center bg-[#fffaf5]">
+      <div className="flex min-h-[60vh] items-center justify-center bg-[#fffaf5] dark:bg-[#170908]">
         <LoaderCircle className="h-8 w-8 animate-spin text-[#c62828]" />
       </div>
     );
@@ -186,20 +185,20 @@ export default function VendorDashboard() {
   ];
 
   return (
-    <main className="min-h-screen bg-[#fffaf5] px-5 py-10 sm:px-8">
+    <main className="min-h-screen bg-[#fffaf5] px-5 py-10 text-[#351c1c] dark:bg-[#170908] dark:text-[#faf0e8] sm:px-8">
       <div className="mx-auto max-w-7xl">
         {/* Welcome Section */}
         <div className="mb-8 flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
           <div>
-            <p className="mb-2 text-sm font-semibold uppercase tracking-wider text-[#c62828]">
+            <p className="mb-2 text-sm font-semibold uppercase tracking-wider text-[#c62828] dark:text-red-400">
               Vendor Dashboard
             </p>
 
-            <h1 className="text-3xl font-bold text-[#351c1c] sm:text-4xl">
+            <h1 className="text-3xl font-bold text-[#351c1c] dark:text-[#fff0e8] sm:text-4xl">
               Welcome, {session.user.name}!
             </h1>
 
-            <p className="mt-2 text-[#806d64]">
+            <p className="mt-2 text-[#806d64] dark:text-gray-400">
               Here&apos;s an overview of your restaurant&apos;s activity.
             </p>
           </div>
@@ -215,7 +214,7 @@ export default function VendorDashboard() {
 
         {/* Error Message */}
         {error && (
-          <div className="mb-6 flex items-center gap-3 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
+          <div className="mb-6 flex items-center gap-3 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700 dark:border-red-900 dark:bg-red-950/30 dark:text-red-400">
             <AlertCircle size={20} />
             {error}
           </div>
@@ -229,23 +228,23 @@ export default function VendorDashboard() {
             return (
               <div
                 key={card.title}
-                className="rounded-2xl border border-[#f0e2d9] bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-md"
+                className="rounded-2xl border border-[#f0e2d9] bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-md dark:border-[#482323] dark:bg-[#241311]"
               >
                 <div className="flex items-center justify-between">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#fff0e8]">
-                    <Icon className="h-6 w-6 text-[#c62828]" />
+                  <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#fff0e8] dark:bg-[#482323]">
+                    <Icon className="h-6 w-6 text-[#c62828] dark:text-red-400" />
                   </div>
 
-                  <span className="text-3xl font-bold text-[#351c1c]">
+                  <span className="text-3xl font-bold text-[#351c1c] dark:text-[#fff0e8]">
                     {card.value}
                   </span>
                 </div>
 
-                <h2 className="mt-5 font-semibold text-[#654b43]">
+                <h2 className="mt-5 font-semibold text-[#654b43] dark:text-gray-200">
                   {card.title}
                 </h2>
 
-                <p className="mt-1 text-sm text-[#947d73]">
+                <p className="mt-1 text-sm text-[#947d73] dark:text-gray-400">
                   {card.description}
                 </p>
               </div>
@@ -283,11 +282,11 @@ export default function VendorDashboard() {
         {/* Quick Actions */}
         <div>
           <div className="mb-5">
-            <h2 className="text-2xl font-bold text-[#351c1c]">
+            <h2 className="text-2xl font-bold text-[#351c1c] dark:text-[#fff0e8]">
               Quick Actions
             </h2>
 
-            <p className="mt-1 text-sm text-[#806d64]">
+            <p className="mt-1 text-sm text-[#806d64] dark:text-gray-400">
               Manage your restaurant from one place.
             </p>
           </div>
@@ -300,25 +299,25 @@ export default function VendorDashboard() {
                 <Link
                   key={link.title}
                   href={link.href}
-                  className="group flex items-center gap-4 rounded-2xl border border-[#f0e2d9] bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:border-[#e7b8a8] hover:shadow-md"
+                  className="group flex items-center gap-4 rounded-2xl border border-[#f0e2d9] bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:border-[#e7b8a8] hover:shadow-md dark:border-[#482323] dark:bg-[#241311] dark:hover:border-[#854040]"
                 >
-                  <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-[#fff0e8] transition group-hover:bg-[#ffe4d7]">
-                    <Icon className="h-7 w-7 text-[#c62828]" />
+                  <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-[#fff0e8] transition group-hover:bg-[#ffe4d7] dark:bg-[#482323] dark:group-hover:bg-[#593333]">
+                    <Icon className="h-7 w-7 text-[#c62828] dark:text-red-400" />
                   </div>
 
                   <div className="min-w-0 flex-1">
-                    <h3 className="font-bold text-[#351c1c]">
+                    <h3 className="font-bold text-[#351c1c] dark:text-[#fff0e8]">
                       {link.title}
                     </h3>
 
-                    <p className="mt-1 text-sm text-[#806d64]">
+                    <p className="mt-1 text-sm text-[#806d64] dark:text-gray-400">
                       {link.description}
                     </p>
                   </div>
 
                   <ArrowRight
                     size={20}
-                    className="shrink-0 text-[#c62828] transition group-hover:translate-x-1"
+                    className="shrink-0 text-[#c62828] transition group-hover:translate-x-1 dark:text-red-400"
                   />
                 </Link>
               );

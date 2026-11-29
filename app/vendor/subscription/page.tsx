@@ -58,8 +58,8 @@ export default function VendorSubscriptionPage() {
 
   if (isPending) {
     return (
-      <div className="flex min-h-[70vh] items-center justify-center">
-        <LoaderCircle className="h-8 w-8 animate-spin text-red-600" />
+      <div className="flex min-h-[70vh] items-center justify-center bg-[#fffaf5] dark:bg-[#170908]">
+        <LoaderCircle className="h-8 w-8 animate-spin text-red-600 dark:text-red-400" />
       </div>
     );
   }
@@ -109,164 +109,173 @@ export default function VendorSubscriptionPage() {
   ];
 
   return (
-    <div className="mx-auto max-w-6xl space-y-8">
-      <div>
-        <div className="mb-3 inline-flex items-center gap-2 rounded-full bg-red-50 px-4 py-2 text-sm font-semibold text-red-600 dark:bg-red-950/40 dark:text-red-400">
-          <Sparkles size={16} />
-          Vendor Membership
-        </div>
-
-        <h1 className="text-3xl font-bold text-[#29201d] dark:text-white">
-          Subscription Plans
-        </h1>
-
-        <p className="mt-2 text-sm text-gray-600 dark:text-gray-400">
-          Choose the plan that helps your restaurant grow.
-        </p>
-      </div>
-
-      <div className="rounded-2xl border border-red-100 bg-white p-6 shadow-sm dark:border-gray-800 dark:bg-gray-900">
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex items-center gap-4">
-            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-red-50 text-red-600 dark:bg-red-950/40 dark:text-red-400">
-              {isPremium ? <Crown size={24} /> : <ShieldCheck size={24} />}
-            </div>
-
-            <div>
-              <p className="text-sm text-gray-500 dark:text-gray-400">
-                Your current plan
-              </p>
-              <h2 className="text-xl font-bold capitalize text-[#29201d] dark:text-white">
-                {currentPlan} Plan
-              </h2>
-            </div>
+    <main className="min-h-screen bg-[#fffaf5] px-4 py-8 text-[#29201e] dark:bg-[#170908] dark:text-[#faf0e8] sm:px-6 sm:py-10">
+      <div className="mx-auto max-w-6xl space-y-8">
+        <div>
+          <div className="mb-3 inline-flex items-center gap-2 rounded-full bg-red-50 px-4 py-2 text-sm font-semibold text-red-600 dark:bg-red-950/40 dark:text-red-400">
+            <Sparkles size={16} />
+            Vendor Membership
           </div>
 
-          <span
-            className={`w-fit rounded-full px-4 py-2 text-sm font-semibold ${
-              isPremium
-                ? "bg-amber-100 text-amber-700 dark:bg-amber-950/40 dark:text-amber-400"
-                : "bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-300"
-            }`}
-          >
-            {isPremium ? "Premium Member" : "Free Membership"}
-          </span>
+          <h1 className="text-3xl font-bold text-[#29201d] dark:text-[#faf0e8]">
+            Subscription Plans
+          </h1>
+
+          <p className="mt-2 text-sm text-gray-600 dark:text-gray-400">
+            Choose the plan that helps your restaurant grow.
+          </p>
         </div>
-      </div>
 
-      {error && (
-        <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700 dark:border-red-900 dark:bg-red-950/30 dark:text-red-300">
-          {error}
-        </div>
-      )}
+        {/* Current Plan */}
+        <div className="rounded-2xl border border-red-100 bg-white p-6 shadow-sm dark:border-[#482323] dark:bg-[#241311]">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex items-center gap-4">
+              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-red-50 text-red-600 dark:bg-red-950/40 dark:text-red-400">
+                {isPremium ? <Crown size={24} /> : <ShieldCheck size={24} />}
+              </div>
 
-      <div className="grid gap-6 lg:grid-cols-2">
-        {plans.map((plan) => {
-          const Icon = plan.icon;
+              <div>
+                <p className="text-sm text-gray-500 dark:text-gray-400">
+                  Your current plan
+                </p>
+                <h2 className="text-xl font-bold capitalize text-[#29201d] dark:text-[#faf0e8]">
+                  {currentPlan} Plan
+                </h2>
+              </div>
+            </div>
 
-          return (
-            <div
-              key={plan.name}
-              className={`relative flex flex-col rounded-2xl border bg-white p-7 shadow-sm dark:bg-gray-900 ${
-                plan.recommended
-                  ? "border-red-400 ring-2 ring-red-100 dark:border-red-700 dark:ring-red-950"
-                  : "border-gray-200 dark:border-gray-800"
+            <span
+              className={`w-fit rounded-full px-4 py-2 text-sm font-semibold ${
+                isPremium
+                  ? "bg-amber-100 text-amber-700 dark:bg-amber-950/40 dark:text-amber-400"
+                  : "bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-300"
               }`}
             >
-              {plan.recommended && (
-                <span className="absolute -top-3 right-6 rounded-full bg-red-600 px-4 py-1.5 text-xs font-semibold text-white">
-                  RECOMMENDED
-                </span>
-              )}
+              {isPremium ? "Premium Member" : "Free Membership"}
+            </span>
+          </div>
+        </div>
 
-              <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-red-50 text-red-600 dark:bg-red-950/40 dark:text-red-400">
-                <Icon size={25} />
-              </div>
+        {/* Error Message */}
+        {error && (
+          <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700 dark:border-red-900 dark:bg-red-950/30 dark:text-red-300">
+            {error}
+          </div>
+        )}
 
-              <h3 className="text-2xl font-bold text-[#29201d] dark:text-white">
-                {plan.name}
-              </h3>
+        {/* Subscription Plans */}
+        <div className="grid gap-6 lg:grid-cols-2">
+          {plans.map((plan) => {
+            const Icon = plan.icon;
 
-              <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">
-                {plan.description}
-              </p>
+            return (
+              <div
+                key={plan.name}
+                className={`relative flex flex-col rounded-2xl border bg-white p-7 shadow-sm dark:bg-[#241311] ${
+                  plan.recommended
+                    ? "border-red-400 ring-2 ring-red-100 dark:border-red-700 dark:ring-red-950"
+                    : "border-[#f0e5dc] dark:border-[#482323]"
+                }`}
+              >
+                {plan.recommended && (
+                  <span className="absolute -top-3 right-6 rounded-full bg-red-600 px-4 py-1.5 text-xs font-semibold text-white">
+                    RECOMMENDED
+                  </span>
+                )}
 
-              <div className="my-6 flex items-baseline gap-2">
-                <span className="text-3xl font-bold text-[#29201d] dark:text-white">
-                  {plan.price}
-                </span>
-                <span className="text-sm text-gray-500 dark:text-gray-400">
-                  / {plan.period}
-                </span>
-              </div>
+                <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-red-50 text-red-600 dark:bg-red-950/40 dark:text-red-400">
+                  <Icon size={25} />
+                </div>
 
-              <div className="mb-7 h-px bg-gray-100 dark:bg-gray-800" />
+                <h3 className="text-2xl font-bold text-[#29201d] dark:text-[#faf0e8]">
+                  {plan.name}
+                </h3>
 
-              <p className="mb-4 text-sm font-semibold text-[#29201d] dark:text-white">
-                What's included:
-              </p>
+                <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">
+                  {plan.description}
+                </p>
 
-              <ul className="mb-8 flex-1 space-y-4">
-                {plan.features.map((feature) => (
-                  <li
-                    key={feature}
-                    className="flex items-start gap-3 text-sm text-gray-600 dark:text-gray-300"
+                <div className="my-6 flex items-baseline gap-2">
+                  <span className="text-3xl font-bold text-[#29201d] dark:text-[#faf0e8]">
+                    {plan.price}
+                  </span>
+                  <span className="text-sm text-gray-500 dark:text-gray-400">
+                    / {plan.period}
+                  </span>
+                </div>
+
+                <div className="mb-7 h-px bg-gray-100 dark:bg-[#482323]" />
+
+                <p className="mb-4 text-sm font-semibold text-[#29201d] dark:text-[#faf0e8]">
+                  What's included:
+                </p>
+
+                <ul className="mb-8 flex-1 space-y-4">
+                  {plan.features.map((feature) => (
+                    <li
+                      key={feature}
+                      className="flex items-start gap-3 text-sm text-gray-600 dark:text-gray-300"
+                    >
+                      <Check
+                        size={18}
+                        className="mt-0.5 shrink-0 text-green-600 dark:text-green-400"
+                      />
+                      {feature}
+                    </li>
+                  ))}
+                </ul>
+
+                {plan.current ? (
+                  <button
+                    disabled
+                    className="w-full cursor-not-allowed rounded-xl bg-gray-100 px-5 py-3 font-semibold text-gray-500 dark:bg-[#321a17] dark:text-gray-400"
                   >
-                    <Check
-                      size={18}
-                      className="mt-0.5 shrink-0 text-green-600"
-                    />
-                    {feature}
-                  </li>
-                ))}
-              </ul>
+                    Current Plan
+                  </button>
+                ) : (
+                  <button
+                    onClick={handleUpgrade}
+                    disabled={loading}
+                    className="flex w-full items-center justify-center gap-2 rounded-xl bg-red-600 px-5 py-3 font-semibold text-white transition hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-60"
+                  >
+                    {loading ? (
+                      <>
+                        <LoaderCircle size={18} className="animate-spin" />
+                        Redirecting to Checkout...
+                      </>
+                    ) : (
+                      <>
+                        <Zap size={18} />
+                        Upgrade to Premium
+                      </>
+                    )}
+                  </button>
+                )}
+              </div>
+            );
+          })}
+        </div>
 
-              {plan.current ? (
-                <button
-                  disabled
-                  className="w-full cursor-not-allowed rounded-xl bg-gray-100 px-5 py-3 font-semibold text-gray-500 dark:bg-gray-800 dark:text-gray-400"
-                >
-                  Current Plan
-                </button>
-              ) : (
-                <button
-                  onClick={handleUpgrade}
-                  disabled={loading}
-                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-red-600 px-5 py-3 font-semibold text-white transition hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-60"
-                >
-                  {loading ? (
-                    <>
-                      <LoaderCircle size={18} className="animate-spin" />
-                      Redirecting to Checkout...
-                    </>
-                  ) : (
-                    <>
-                      <Zap size={18} />
-                      Upgrade to Premium
-                    </>
-                  )}
-                </button>
-              )}
+        {/* Payment Information */}
+        <div className="rounded-2xl border border-[#f0e5dc] bg-gray-50 p-5 dark:border-[#482323] dark:bg-[#241311]">
+          <div className="flex items-start gap-3">
+            <ShieldCheck
+              className="mt-0.5 shrink-0 text-red-600 dark:text-red-400"
+              size={21}
+            />
+            <div>
+              <h3 className="font-semibold text-[#29201d] dark:text-[#faf0e8]">
+                Secure payments with Stripe
+              </h3>
+              <p className="mt-1 text-sm leading-6 text-gray-600 dark:text-gray-400">
+                Your subscription payment is processed securely through Stripe.
+                Your Premium benefits become active after the payment is
+                successfully verified by our server.
+              </p>
             </div>
-          );
-        })}
-      </div>
-
-      <div className="rounded-2xl border border-gray-200 bg-gray-50 p-5 dark:border-gray-800 dark:bg-gray-900">
-        <div className="flex items-start gap-3">
-          <ShieldCheck className="mt-0.5 shrink-0 text-red-600" size={21} />
-          <div>
-            <h3 className="font-semibold text-[#29201d] dark:text-white">
-              Secure payments with Stripe
-            </h3>
-            <p className="mt-1 text-sm leading-6 text-gray-600 dark:text-gray-400">
-              Your subscription payment is processed securely through Stripe.
-              Your Premium benefits become active after the payment is
-              successfully verified by our server.
-            </p>
           </div>
         </div>
       </div>
-    </div>
+    </main>
   );
 }
