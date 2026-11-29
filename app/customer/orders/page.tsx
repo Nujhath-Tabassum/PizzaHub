@@ -13,6 +13,8 @@ import {
   ArrowLeft,
   ShoppingBag,
   XCircle,
+  CheckCircle2,
+  Clock,
 } from "lucide-react";
 
 interface Order {
@@ -26,6 +28,9 @@ interface Order {
   message: string;
   status: "pending" | "accepted" | "rejected" | "cancelled";
   createdAt: string;
+  acceptedAt?: string;
+  rejectedAt?: string;
+  cancelledAt?: string;
 }
 
 export default function CustomerOrdersPage() {
@@ -106,7 +111,12 @@ export default function CustomerOrdersPage() {
       setOrders((currentOrders) =>
         currentOrders.map((order) =>
           order._id === orderId
-            ? { ...order, status: "cancelled" }
+            ? {
+                ...order,
+                status: "cancelled",
+                cancelledAt:
+                  data.order?.cancelledAt || new Date().toISOString(),
+              }
             : order
         )
       );
@@ -123,6 +133,20 @@ export default function CustomerOrdersPage() {
     }
   };
 
+  // Format date and time
+  const formatDateTime = (date?: string) => {
+    if (!date) return "";
+
+    const parsedDate = new Date(date);
+
+    if (Number.isNaN(parsedDate.getTime())) return "";
+
+    return parsedDate.toLocaleString("en-BD", {
+      dateStyle: "medium",
+      timeStyle: "short",
+    });
+  };
+
   // Status styles
   const getStatusStyle = (status: Order["status"]) => {
     switch (status) {
@@ -137,6 +161,102 @@ export default function CustomerOrdersPage() {
       default:
         return "bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-300";
     }
+  };
+
+  // Horizontal order status timeline
+  const OrderTimeline = ({ order }: { order: Order }) => {
+    const isAccepted = order.status === "accepted";
+    const isRejected = order.status === "rejected";
+    const isCancelled = order.status === "cancelled";
+
+    const isFinalStatus = isAccepted || isRejected || isCancelled;
+
+    const finalTitle = isAccepted
+      ? "Order Accepted"
+      : isRejected
+        ? "Order Rejected"
+        : isCancelled
+          ? "Order Cancelled"
+          : "Waiting for Vendor";
+
+    const finalDate = isAccepted
+      ? order.acceptedAt
+      : isRejected
+        ? order.rejectedAt
+        : isCancelled
+          ? order.cancelledAt
+          : undefined;
+
+    const FinalIcon = isAccepted
+      ? CheckCircle2
+      : isRejected || isCancelled
+        ? XCircle
+        : Clock;
+
+    const finalColor = isAccepted
+      ? "bg-green-100 text-green-600 dark:bg-green-950 dark:text-green-400"
+      : isRejected
+        ? "bg-red-100 text-red-600 dark:bg-red-950 dark:text-red-400"
+        : isCancelled
+          ? "bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-300"
+          : "bg-yellow-100 text-yellow-600 dark:bg-yellow-950 dark:text-yellow-400";
+
+    return (
+      <div className="mt-5 rounded-xl border border-orange-100 bg-orange-50 p-4 dark:border-[#482323] dark:bg-[#351a15]">
+        <h3 className="mb-5 text-sm font-bold text-gray-900 dark:text-[#faf0e8]">
+          Order Status Timeline
+        </h3>
+
+        <div className="flex items-start">
+          {/* Order Placed */}
+          <div className="flex min-w-0 flex-1 flex-col items-center text-center">
+            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-green-100 text-green-600 ring-4 ring-green-50 dark:bg-green-950 dark:text-green-400 dark:ring-[#351a15]">
+              <Package size={19} />
+            </div>
+
+            <p className="mt-3 text-xs font-bold text-gray-900 dark:text-[#faf0e8] sm:text-sm">
+              Order Placed
+            </p>
+
+            <p className="mt-1 text-[10px] text-gray-500 dark:text-gray-400 sm:text-xs">
+              {formatDateTime(order.createdAt)}
+            </p>
+          </div>
+
+          {/* Connecting Line */}
+          <div
+            className={`mt-5 h-0.5 flex-1 ${
+              isFinalStatus
+                ? isAccepted
+                  ? "bg-green-500"
+                  : isRejected
+                    ? "bg-red-500"
+                    : "bg-gray-400"
+                : "bg-yellow-400"
+            }`}
+          />
+
+          {/* Current Status */}
+          <div className="flex min-w-0 flex-1 flex-col items-center text-center">
+            <div
+              className={`flex h-10 w-10 items-center justify-center rounded-full ring-4 ring-orange-50 dark:ring-[#351a15] ${finalColor}`}
+            >
+              <FinalIcon size={19} />
+            </div>
+
+            <p className="mt-3 text-xs font-bold text-gray-900 dark:text-[#faf0e8] sm:text-sm">
+              {finalTitle}
+            </p>
+
+            <p className="mt-1 text-[10px] text-gray-500 dark:text-gray-400 sm:text-xs">
+              {finalDate
+                ? formatDateTime(finalDate)
+                : "Awaiting confirmation"}
+            </p>
+          </div>
+        </div>
+      </div>
+    );
   };
 
   if (isPending || loading) {
@@ -218,7 +338,8 @@ export default function CustomerOrdersPage() {
             </h2>
 
             <p className="mt-2 text-gray-500 dark:text-gray-400">
-              You haven&apos;t placed any orders yet. Explore our menu and find your favorite pizza!
+              You haven&apos;t placed any orders yet. Explore our menu and find
+              your favorite pizza!
             </p>
 
             <Link
@@ -238,13 +359,13 @@ export default function CustomerOrdersPage() {
                 key={order._id}
                 className="overflow-hidden rounded-2xl border border-transparent bg-white shadow-sm transition hover:shadow-md dark:border-[#482323] dark:bg-[#241311]"
               >
-                <div className="grid gap-5 p-5 sm:grid-cols-[180px_1fr] sm:p-6">
+                <div className="grid gap-6 p-5 sm:grid-cols-[420px_1fr] sm:p-6">
                   {/* Pizza Image */}
-                  <div className="overflow-hidden rounded-xl">
+                  <div className="h-72 overflow-hidden rounded-xl sm:h-full sm:min-h-[420px]">
                     <img
                       src={order.itemImage || "/images/Banner.jpeg"}
                       alt={order.itemName}
-                      className="h-48 w-full object-cover sm:h-full"
+                      className="h-full w-full object-cover"
                     />
                   </div>
 
@@ -322,13 +443,15 @@ export default function CustomerOrdersPage() {
                           </p>
                         </div>
                       )}
+
+                      {/* Order Status Timeline */}
+                      <OrderTimeline order={order} />
                     </div>
 
                     {/* Order Actions */}
                     <div className="flex flex-wrap items-center justify-between gap-3 border-t border-gray-200 pt-4 dark:border-[#482323]">
                       <p className="text-sm text-gray-500 dark:text-gray-400">
-                        Placed on{" "}
-                        {new Date(order.createdAt).toLocaleDateString()}
+                        Placed on {formatDateTime(order.createdAt)}
                       </p>
 
                       {order.status === "pending" && (
