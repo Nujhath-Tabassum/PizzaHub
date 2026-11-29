@@ -15,6 +15,7 @@ import {
   ChevronDown,
   LoaderCircle,
   ShoppingBag,
+  Heart,
   Sun,
   Moon,
 } from "lucide-react";
@@ -111,6 +112,7 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-50 border-b border-[#eadfd4] bg-[#fffaf3]/95 py-3 backdrop-blur-xl dark:border-white/10 dark:bg-[#171313]/95">
       <nav className="mx-auto flex min-h-[68px] max-w-7xl items-center justify-between px-5 lg:px-8">
+        {/* Logo */}
         <Link href="/" className="shrink-0">
           <Image
             src="/images/logo/pizzahub-logo.png"
@@ -122,6 +124,7 @@ export default function Navbar() {
           />
         </Link>
 
+        {/* Desktop Navigation */}
         <div className="hidden items-center gap-1 lg:flex">
           {navLinks.map((link) => {
             const active =
@@ -145,7 +148,9 @@ export default function Navbar() {
           })}
         </div>
 
+        {/* Desktop Actions */}
         <div className="hidden items-center gap-5 lg:flex">
+          {/* Theme Toggle */}
           <button
             type="button"
             onClick={toggleTheme}
@@ -193,6 +198,7 @@ export default function Navbar() {
                     <p className="font-semibold text-[#40332e] dark:text-gray-100">
                       {session.user.name}
                     </p>
+
                     <p className="truncate text-xs font-normal text-[#88766d] dark:text-gray-400">
                       {session.user.email}
                     </p>
@@ -209,13 +215,23 @@ export default function Navbar() {
                   </DropdownMenuItem>
 
                   {role === "customer" && (
-                    <DropdownMenuItem
-                      render={<Link href="/customer/orders" />}
-                      className="cursor-pointer rounded-lg py-2.5 dark:focus:bg-white/10"
-                    >
-                      <ShoppingBag className="mr-2 h-4 w-4" />
-                      My Orders
-                    </DropdownMenuItem>
+                    <>
+                      <DropdownMenuItem
+                        render={<Link href="/customer/orders" />}
+                        className="cursor-pointer rounded-lg py-2.5 dark:focus:bg-white/10"
+                      >
+                        <ShoppingBag className="mr-2 h-4 w-4" />
+                        My Orders
+                      </DropdownMenuItem>
+
+                      <DropdownMenuItem
+                        render={<Link href="/customer/wishlist" />}
+                        className="cursor-pointer rounded-lg py-2.5 dark:focus:bg-white/10"
+                      >
+                        <Heart className="mr-2 h-4 w-4" />
+                        My Wishlist
+                      </DropdownMenuItem>
+                    </>
                   )}
 
                   <DropdownMenuItem
@@ -238,6 +254,7 @@ export default function Navbar() {
                     ) : (
                       <LogOut className="mr-2 h-4 w-4" />
                     )}
+
                     {loggingOut ? "Signing out..." : "Sign Out"}
                   </DropdownMenuItem>
                 </DropdownMenuContent>
@@ -261,6 +278,7 @@ export default function Navbar() {
             ))}
         </div>
 
+        {/* Mobile Navigation */}
         <div className="lg:hidden">
           <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
             <SheetTrigger
@@ -286,6 +304,7 @@ export default function Navbar() {
                 />
               </div>
 
+              {/* Mobile Theme Toggle */}
               <button
                 type="button"
                 onClick={toggleTheme}
@@ -296,10 +315,12 @@ export default function Navbar() {
                 ) : (
                   <Moon size={18} />
                 )}
+
                 Switch to {mounted && theme === "dark" ? "Light" : "Dark"} Mode
               </button>
 
               <div className="flex flex-col gap-2">
+                {/* Public Links */}
                 {navLinks.map((link) => {
                   const active =
                     link.href === "/"
@@ -336,14 +357,29 @@ export default function Navbar() {
                     </Link>
 
                     {role === "customer" && (
-                      <Link
-                        href="/customer/orders"
-                        onClick={() => setMobileOpen(false)}
-                        className="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-[#574943] hover:bg-[#f7eee5] dark:text-gray-300 dark:hover:bg-white/10"
-                      >
-                        <ShoppingBag size={18} />
-                        My Orders
-                      </Link>
+                      <>
+                        <Link
+                          href="/customer/orders"
+                          onClick={() => setMobileOpen(false)}
+                          className="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-[#574943] hover:bg-[#f7eee5] dark:text-gray-300 dark:hover:bg-white/10"
+                        >
+                          <ShoppingBag size={18} />
+                          My Orders
+                        </Link>
+
+                        <Link
+                          href="/customer/wishlist"
+                          onClick={() => setMobileOpen(false)}
+                          className={`flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium ${
+                            pathname.startsWith("/customer/wishlist")
+                              ? "bg-[#f9e8df] text-[#a51d26] dark:bg-[#54252a] dark:text-red-200"
+                              : "text-[#574943] hover:bg-[#f7eee5] dark:text-gray-300 dark:hover:bg-white/10"
+                          }`}
+                        >
+                          <Heart size={18} />
+                          My Wishlist
+                        </Link>
+                      </>
                     )}
 
                     <Link
@@ -365,13 +401,14 @@ export default function Navbar() {
                       ) : (
                         <LogOut size={18} />
                       )}
+
                       {loggingOut ? "Signing out..." : "Sign Out"}
                     </button>
                   </>
                 ) : (
                   <>
                     <Link
-                      href="/signin"
+                      href="/login"
                       onClick={() => setMobileOpen(false)}
                       className="rounded-xl px-4 py-3 text-sm font-semibold text-[#574943] dark:text-gray-300"
                     >
