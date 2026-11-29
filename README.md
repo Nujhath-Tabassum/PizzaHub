@@ -41,7 +41,6 @@ A full-stack pizza ordering and delivery platform connecting customers, restaura
 [🛠️ Tech Stack](#️-technology-stack) •
 [⚙️ Installation](#️-installation--setup) •
 [📁 Structure](#-project-structure) •
-[👩‍💻 Developer](#-developer)
 
 </div>
 
