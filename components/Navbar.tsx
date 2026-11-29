@@ -371,7 +371,7 @@ export default function Navbar() {
                 ) : (
                   <>
                     <Link
-                      href="/login"
+                      href="/signin"
                       onClick={() => setMobileOpen(false)}
                       className="rounded-xl px-4 py-3 text-sm font-semibold text-[#574943] dark:text-gray-300"
                     >

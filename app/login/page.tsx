@@ -42,27 +42,28 @@ export default function LoginPage() {
     }
   };
 
-  const handleGoogleLogin = async () => {
-    setError("");
-    setGoogleLoading(true);
+ const handleGoogleLogin = async () => {
+  setError("");
+  setGoogleLoading(true);
 
-    try {
-      const { error } = await authClient.signIn.social({
-        provider: "google",
-        callbackURL: "/dashboard",
-      });
+  try {
+    const { error } = await authClient.signIn.social({
+      provider: "google",
+      callbackURL: "/dashboard",
+      errorCallbackURL: "/signup?google=1",
+    });
 
-      if (error) {
-        setError(error.message || "Google Sign-In failed.");
-        setGoogleLoading(false);
-      }
-    } catch (err) {
-      setError(
-        err instanceof Error ? err.message : "Google Sign-In failed."
-      );
+    if (error) {
+      setError(error.message || "Google Sign-In failed.");
       setGoogleLoading(false);
     }
-  };
+  } catch (err) {
+    setError(
+      err instanceof Error ? err.message : "Google Sign-In failed."
+    );
+    setGoogleLoading(false);
+  }
+};
 
   return (
     <main className="flex min-h-screen items-center justify-center bg-orange-50 px-4 py-10 transition-colors dark:bg-[#170908]">

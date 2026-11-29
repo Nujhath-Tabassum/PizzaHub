@@ -71,42 +71,46 @@ export default function SignupPage() {
 
   // Google registration
   const handleGoogleSignup = async () => {
-    setError("");
-    setGoogleLoading(true);
+  setError("");
 
-    try {
-      const { error } = await authClient.signIn.social({
-        provider: "google",
-        callbackURL: "/dashboard",
+  const businessName =
+    (
+      document.querySelector<HTMLInputElement>(
+        'input[name="businessName"]'
+      )?.value || ""
+    ).trim();
 
-        additionalData: {
-          role,
-          ...(role === "vendor"
-            ? {
-                businessName:
-                  (
-                    document.querySelector<HTMLInputElement>(
-                      'input[name="businessName"]'
-                    )?.value || ""
-                  ).trim(),
-              }
-            : {}),
-        },
-      });
+  if (role === "vendor" && !businessName) {
+    setError("Please enter your business name.");
+    return;
+  }
 
-      if (error) {
-        setError(error.message || "Google registration failed.");
-        setGoogleLoading(false);
-      }
-    } catch (err) {
-      setError(
-        err instanceof Error
-          ? err.message
-          : "Google registration failed."
-      );
+  setGoogleLoading(true);
+
+  try {
+    const { error } = await authClient.signIn.social({
+      provider: "google",
+      requestSignUp: true,
+      callbackURL: "/dashboard",
+      additionalData: {
+        role,
+        ...(role === "vendor" ? { businessName } : {}),
+      },
+    });
+
+    if (error) {
+      setError(error.message || "Google registration failed.");
       setGoogleLoading(false);
     }
-  };
+  } catch (err) {
+    setError(
+      err instanceof Error
+        ? err.message
+        : "Google registration failed."
+    );
+    setGoogleLoading(false);
+  }
+};
 
   return (
     <main className="flex min-h-screen items-center justify-center bg-orange-50 px-4 py-10 dark:bg-[#170908]">
