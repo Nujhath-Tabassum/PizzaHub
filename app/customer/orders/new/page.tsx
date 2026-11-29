@@ -9,6 +9,8 @@ import {
   MapPin,
   CalendarDays,
   ArrowLeft,
+  Plus,
+  MapPinned,
 } from "lucide-react";
 
 interface MenuItem {
@@ -20,17 +22,31 @@ interface MenuItem {
   location: string;
 }
 
+interface SavedAddress {
+  _id: string;
+  label: string;
+  address: string;
+  isDefault: boolean;
+}
+
 export default function NewOrderPage() {
   const router = useRouter();
 
   const { data: session, isPending } = authClient.useSession();
 
   const [item, setItem] = useState<MenuItem | null>(null);
+  const [addresses, setAddresses] = useState<SavedAddress[]>([]);
+  const [selectedAddress, setSelectedAddress] = useState("");
+
   const [loading, setLoading] = useState(true);
+  const [loadingAddresses, setLoadingAddresses] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
   const [itemId, setItemId] = useState("");
+
+  const [useCustomAddress, setUseCustomAddress] = useState(false);
 
   // Get item ID from URL
   useEffect(() => {
@@ -74,9 +90,7 @@ export default function NewOrderPage() {
         setItem(data.item);
       } catch (err) {
         setError(
-          err instanceof Error
-            ? err.message
-            : "Something went wrong."
+          err instanceof Error ? err.message : "Something went wrong."
         );
       } finally {
         setLoading(false);
@@ -85,6 +99,47 @@ export default function NewOrderPage() {
 
     fetchItem();
   }, [itemId, session]);
+
+  // Fetch saved addresses
+  useEffect(() => {
+    if (!session || session.user.role !== "customer") return;
+
+    const fetchAddresses = async () => {
+      try {
+        setLoadingAddresses(true);
+
+        const response = await apiRequest("/api/orders/addresses");
+        const data = await response.json();
+
+        if (!response.ok) {
+          throw new Error(data.message || "Failed to load saved addresses.");
+        }
+
+        const savedAddresses: SavedAddress[] = data.addresses || [];
+
+        setAddresses(savedAddresses);
+
+        const defaultAddress = savedAddresses.find(
+          (address) => address.isDefault
+        );
+
+        if (defaultAddress) {
+          setSelectedAddress(defaultAddress._id);
+        } else if (savedAddresses.length > 0) {
+          setSelectedAddress(savedAddresses[0]._id);
+        } else {
+          setUseCustomAddress(true);
+        }
+      } catch (err) {
+        console.error("Fetch Addresses Error:", err);
+        setUseCustomAddress(true);
+      } finally {
+        setLoadingAddresses(false);
+      }
+    };
+
+    fetchAddresses();
+  }, [session]);
 
   // Place order
   const handleOrder = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -96,6 +151,20 @@ export default function NewOrderPage() {
 
     setError("");
     setSuccess("");
+
+    const selectedSavedAddress = addresses.find(
+      (address) => address._id === selectedAddress
+    );
+
+    const deliveryAddress = useCustomAddress
+      ? (new FormData(form).get("deliveryAddress") as string)
+      : selectedSavedAddress?.address;
+
+    if (!deliveryAddress?.trim()) {
+      setError("Please select or enter a delivery address.");
+      return;
+    }
+
     setSubmitting(true);
 
     try {
@@ -104,7 +173,7 @@ export default function NewOrderPage() {
       const orderData = {
         itemId: item._id,
         deliveryDate: formData.get("deliveryDate") as string,
-        deliveryAddress: formData.get("deliveryAddress") as string,
+        deliveryAddress,
         message: formData.get("message") as string,
       };
 
@@ -120,13 +189,10 @@ export default function NewOrderPage() {
       }
 
       setSuccess("Your order has been placed successfully!");
-
       form.reset();
     } catch (err) {
       setError(
-        err instanceof Error
-          ? err.message
-          : "Something went wrong."
+        err instanceof Error ? err.message : "Something went wrong."
       );
     } finally {
       setSubmitting(false);
@@ -305,20 +371,107 @@ export default function NewOrderPage() {
                 />
               </div>
 
-              {/* Delivery Address */}
+              {/* Saved Delivery Addresses */}
               <div>
-                <label className="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300">
-                  Delivery Address
-                </label>
+                <div className="mb-2 flex items-center justify-between">
+                  <label className="flex items-center gap-2 text-sm font-medium text-gray-700 dark:text-gray-300">
+                    <MapPin size={18} />
+                    Delivery Address
+                  </label>
 
-                <textarea
-                  name="deliveryAddress"
-                  required
-                  rows={3}
-                  maxLength={300}
-                  placeholder="Enter your complete delivery address"
-                  className="w-full resize-none rounded-lg border border-gray-300 bg-white p-3 text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-red-500 focus:ring-2 focus:ring-red-100 dark:border-[#65403a] dark:bg-[#170908] dark:text-[#faf0e8] dark:placeholder:text-gray-500 dark:focus:border-red-400 dark:focus:ring-red-950"
-                />
+                  <button
+                    type="button"
+                    onClick={() => router.push("/customer/addresses")}
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-red-600 hover:text-red-700 dark:text-red-400"
+                  >
+                    <Plus size={14} />
+                    Manage Addresses
+                  </button>
+                </div>
+
+                {loadingAddresses ? (
+                  <div className="flex items-center gap-2 rounded-lg border border-gray-300 p-3 text-sm text-gray-500 dark:border-[#65403a] dark:text-gray-400">
+                    <LoaderCircle size={17} className="animate-spin" />
+                    Loading saved addresses...
+                  </div>
+                ) : (
+                  <>
+                    {addresses.length > 0 && (
+                      <div className="space-y-3">
+                        <select
+                          value={useCustomAddress ? "custom" : selectedAddress}
+                          onChange={(e) => {
+                            if (e.target.value === "custom") {
+                              setUseCustomAddress(true);
+                            } else {
+                              setUseCustomAddress(false);
+                              setSelectedAddress(e.target.value);
+                            }
+                          }}
+                          className="w-full rounded-lg border border-gray-300 bg-white p-3 text-gray-900 outline-none transition focus:border-red-500 focus:ring-2 focus:ring-red-100 dark:border-[#65403a] dark:bg-[#170908] dark:text-[#faf0e8]"
+                        >
+                          {addresses.map((savedAddress) => (
+                            <option
+                              key={savedAddress._id}
+                              value={savedAddress._id}
+                            >
+                              {savedAddress.label}
+                              {savedAddress.isDefault ? " (Default)" : ""}
+                            </option>
+                          ))}
+
+                          <option value="custom">
+                            Enter a different address
+                          </option>
+                        </select>
+
+                        {!useCustomAddress && (
+                          <div className="flex gap-3 rounded-lg bg-orange-50 p-4 dark:bg-[#3b211d]">
+                            <MapPinned
+                              size={19}
+                              className="mt-0.5 shrink-0 text-red-600 dark:text-red-400"
+                            />
+
+                            <p className="text-sm leading-6 text-gray-700 dark:text-gray-300">
+                              {
+                                addresses.find(
+                                  (address) =>
+                                    address._id === selectedAddress
+                                )?.address
+                              }
+                            </p>
+                          </div>
+                        )}
+                      </div>
+                    )}
+
+                    {(useCustomAddress || addresses.length === 0) && (
+                      <textarea
+                        name="deliveryAddress"
+                        required
+                        rows={3}
+                        maxLength={300}
+                        placeholder="Enter your complete delivery address"
+                        className="mt-5 w-full resize-none rounded-lg border border-gray-300 bg-white p-3 text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-red-500 focus:ring-2 focus:ring-red-100 dark:border-[#65403a] dark:bg-[#170908] dark:text-[#faf0e8] dark:placeholder:text-gray-500"
+                      />
+                    )}
+
+                    {addresses.length === 0 && (
+                      <p className="mt-2 text-xs text-gray-500 dark:text-gray-400">
+                        You don't have any saved addresses yet. You can enter
+                        one above or{" "}
+                        <button
+                          type="button"
+                          onClick={() => router.push("/customer/addresses")}
+                          className="font-semibold text-red-600 underline dark:text-red-400"
+                        >
+                          save an address
+                        </button>
+                        .
+                      </p>
+                    )}
+                  </>
+                )}
               </div>
 
               {/* Optional Message */}
@@ -332,7 +485,7 @@ export default function NewOrderPage() {
                   rows={3}
                   maxLength={500}
                   placeholder="Any special instructions?"
-                  className="w-full resize-none rounded-lg border border-gray-300 bg-white p-3 text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-red-500 focus:ring-2 focus:ring-red-100 dark:border-[#65403a] dark:bg-[#170908] dark:text-[#faf0e8] dark:placeholder:text-gray-500 dark:focus:border-red-400 dark:focus:ring-red-950"
+                  className="w-full resize-none rounded-lg border border-gray-300 bg-white p-3 text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-red-500 focus:ring-2 focus:ring-red-100 dark:border-[#65403a] dark:bg-[#170908] dark:text-[#faf0e8] dark:placeholder:text-gray-500"
                 />
               </div>
 
@@ -350,7 +503,14 @@ export default function NewOrderPage() {
               {/* Submit Button */}
               <button
                 type="submit"
-                disabled={submitting || !!success}
+                disabled={
+                  submitting ||
+                  !!success ||
+                  loadingAddresses ||
+                  (!useCustomAddress &&
+                    addresses.length > 0 &&
+                    !selectedAddress)
+                }
                 className="flex w-full items-center justify-center gap-2 rounded-lg bg-red-600 p-3 font-semibold text-white transition hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {submitting ? (

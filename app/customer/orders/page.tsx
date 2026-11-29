@@ -359,9 +359,9 @@ export default function CustomerOrdersPage() {
                 key={order._id}
                 className="overflow-hidden rounded-2xl border border-transparent bg-white shadow-sm transition hover:shadow-md dark:border-[#482323] dark:bg-[#241311]"
               >
-                <div className="grid gap-6 p-5 sm:grid-cols-[420px_1fr] sm:p-6">
+                <div className="grid gap-5 p-5 sm:grid-cols-[240px_1fr] sm:p-6">
                   {/* Pizza Image */}
-                  <div className="h-72 overflow-hidden rounded-xl sm:h-full sm:min-h-[420px]">
+                  <div className="h-56 overflow-hidden rounded-xl sm:h-full sm:min-h-[320px]">
                     <img
                       src={order.itemImage || "/images/Banner.jpeg"}
                       alt={order.itemName}
